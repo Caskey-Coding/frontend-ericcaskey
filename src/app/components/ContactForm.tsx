@@ -67,7 +67,7 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4 mt-6" noValidate>
+    <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
       <label className="flex flex-col gap-1 text-sm">
         <span className="text-text font-medium">Your name</span>
         <input

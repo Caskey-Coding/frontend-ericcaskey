@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState, type MouseEvent as ReactMouseEvent } from 'react';
+import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react';
 import {
   applyTheme,
   resolveEffectiveTheme,
@@ -38,6 +38,18 @@ export function Nav() {
   const pathname = usePathname();
   const [mode, setMode] = useState<SiteThemeMode>('light');
   const [mounted, setMounted] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    // Wrapping and text enlargement change the sticky header's real height.
+    const measure = () => document.documentElement.style.setProperty('--sticky-header-height', `${header.getBoundingClientRect().height}px`);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     setMode(resolveEffectiveTheme());
@@ -92,6 +104,7 @@ export function Nav() {
 
   return (
     <header
+      ref={headerRef}
       className="sticky top-0 z-10 border-b border-border"
       style={{
         backgroundColor: 'color-mix(in srgb, var(--color-bg) 88%, transparent)',
@@ -130,7 +143,7 @@ export function Nav() {
                     <Link
                       href={href}
                       aria-current={active ? 'page' : undefined}
-                      className={`inline-flex items-center min-h-11${
+                      className={`inline-flex items-center justify-center min-h-11 min-w-11 ${
                         active
                           ? ' text-accent underline decoration-2 underline-offset-[6px]'
                           : ''

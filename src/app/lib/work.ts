@@ -8,17 +8,19 @@ export interface Employer {
   role: string;
   dates: string;
   oneLineImpact: string;
+  chronology?: string;
   metrics?: WorkMetric[];
   href?: string;
 }
 
-// Home and /work render these same records. Each figure appears once, in its
+// /work renders these career records. Each figure appears once, in its
 // owning employer's evidence rows, rather than repeating in prose and chips.
 export const employers: Employer[] = [
   {
     company: 'Amazon',
     role: 'Software Engineer → Senior Software Engineer',
     dates: 'Jun 2022 – Present',
+    chronology: 'Joined in June 2022 to build the monitoring lifecycle platform. Senior Software Engineer since August 2024, working on workflow orchestration.',
     oneLineImpact:
       'Architected a workflow orchestration platform built safe by default: validation guardrails run before every automated change, and a spec-as-code system gives AI coding agents curated context instead of raw access. I also own the monitoring platform that standardizes monitors across application stages.',
     metrics: [
@@ -32,6 +34,7 @@ export const employers: Employer[] = [
     company: 'Prudential Financial',
     role: 'Remote Access Analyst → Senior Remote Access SRE → Cloud Engineer, SRE',
     dates: 'Apr 2013 – Jun 2022',
+    chronology: 'Cloud Engineer in Site Reliability Engineering from July 2021 to June 2022, following the remote access roles.',
     oneLineImpact:
       'Built the MFA self-service portal, automated administrative work, and kept the VPN running through the early months of COVID.',
     metrics: [

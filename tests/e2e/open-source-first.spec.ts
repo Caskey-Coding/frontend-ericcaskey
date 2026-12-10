@@ -72,10 +72,8 @@ for (const viewport of [
     test('hero shows the role, the one-sentence intro, and a single action', async ({ page }) => {
       await page.goto('/');
       const hero = page.locator('header.identity-hero');
-      const rows = hero.locator('dl.identity-fields > div');
-      await expect(rows).toHaveCount(1);
-      await expect(rows.locator('dt')).toHaveText('role:');
-      await expect(rows.locator('dd')).toHaveText('Platform engineer');
+      // 006 R1 makes terminal label/value syntax optional; preserve the role.
+      await expect(hero.getByText('Platform engineer', { exact: true })).toBeVisible();
       await expect(hero.locator('[data-intro]')).toHaveText(HERO_INTRO);
       await expect(hero.locator('[data-intro]')).toBeVisible();
       const links = hero.getByRole('link');

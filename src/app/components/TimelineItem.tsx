@@ -9,34 +9,38 @@ export function TimelineItem({
   oneLineImpact,
   href,
   metrics,
+  chronology,
 }: Employer) {
   const content = (
-    <div className="flex flex-col gap-2 py-5 border-b border-border transition-colors">
-      <div className="flex flex-col md:flex-row md:items-baseline md:justify-between gap-1">
-        <div className="flex flex-col md:flex-row md:items-baseline md:gap-3">
+    <div className="timeline-entry">
+      <div className="timeline-heading">
+        <div>
           <h3 className="font-semibold">{company}</h3>
-          <span className="text-sm text-muted">{role}</span>
+          <p className="text-sm text-muted mt-1">{role}</p>
         </div>
         {/* tabular-nums: date ranges are comparable data (v2.1 §2.2). */}
         <span className="text-sm text-muted tabular-nums">{dates}</span>
       </div>
-      <p className="leading-relaxed text-sm md:text-base">{oneLineImpact}</p>
-      {metrics && metrics.length > 0 && (
-        <dl className="work-metrics">
-          {metrics.map(({ label, value }) => (
-            <div key={label}>
-              <dt>{label}:</dt>
-              <dd>{value}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
-      {href && (
-        <span className="inline-flex items-center gap-1.5 text-sm font-medium text-accent">
-          Case study on Caskey Coding →
-          <ExternalLinkIcon className="shrink-0" />
-        </span>
-      )}
+      <div className="timeline-details">
+        <p className="leading-relaxed text-sm md:text-base">{oneLineImpact}</p>
+        {chronology && <p className="text-sm text-muted leading-relaxed mt-3">{chronology}</p>}
+        {metrics && metrics.length > 0 && (
+          <dl className="work-metrics">
+            {metrics.map(({ label, value }) => (
+              <div key={label}>
+                <dt>{label}:</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        {href && (
+          <span className="inline-flex items-center gap-1.5 text-sm font-medium text-accent">
+            Case study on Caskey Coding →
+            <ExternalLinkIcon className="shrink-0" />
+          </span>
+        )}
+      </div>
     </div>
   );
 

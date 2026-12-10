@@ -125,19 +125,20 @@ export default function Work() {
         </p>
         <h1 className="page-title">Work</h1>
         <p className="sub">
-          Eric Caskey has held five roles since 2009, fifteen of those years in
-          technology, from the NJ Army National Guard to Senior Software
-          Engineer at Amazon today. He joined Amazon in June 2022 and has held
-          the Senior Software Engineer title since August 2024. The deep case
-          studies, with the metrics and the architectural decisions, live on{' '}
+          My career in platforms and infrastructure, followed by what I build
+          on my own time. The architectural decisions are in the{' '}
           <CrossSiteLink href="https://caskeycoding.com/case-studies" rel="noopener">
             Caskey Coding case studies
           </CrossSiteLink>
           .
         </p>
+        <nav aria-label="On this page" className="work-jumps">
+          <a href="#experience">Experience <span aria-hidden="true">↓</span></a>
+          <a href="#projects">Selected builds <span aria-hidden="true">↓</span></a>
+        </nav>
       </header>
 
-      <section className="flex flex-col gap-5" aria-labelledby="experience-heading">
+      <section id="experience" className="flex flex-col gap-5" aria-labelledby="experience-heading">
         <div className="flex flex-col gap-1">
           <p className="eyebrow">Career</p>
           <h2 id="experience-heading" className="text-xl font-semibold [letter-spacing:var(--ls-tight)]">Experience</h2>
@@ -150,10 +151,10 @@ export default function Work() {
       </section>
 
       {/* The home hero primary action targets /work#projects. */}
-      <section id="projects" className="flex flex-col gap-5 scroll-mt-6">
+      <section id="projects" className="flex flex-col gap-5" aria-labelledby="projects-heading">
         <div className="flex flex-col gap-1">
-          <p className="eyebrow">Projects</p>
-          <h2 className="text-xl font-semibold [letter-spacing:var(--ls-tight)]">Selected builds</h2>
+          <p className="eyebrow">Personal projects</p>
+          <h2 id="projects-heading" className="text-xl font-semibold [letter-spacing:var(--ls-tight)]">Selected builds</h2>
         </div>
         <p className="leading-relaxed">
           A selection of what I build on my own time, on the same stack I use at

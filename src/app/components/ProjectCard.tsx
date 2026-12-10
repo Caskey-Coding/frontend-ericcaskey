@@ -64,9 +64,11 @@ export function ProjectCard({
       <div className="sr-tile" data-project={project.name}>
         <span className="k">{project.kind}</span>
         <span className="t">{project.name}</span>
-        {status}
-        {project.dates && <span className="text-sm text-muted tabular-nums">{project.dates}</span>}
-        <span className="d">{project.description}</span>
+        <div className="flex flex-wrap items-center gap-2 mt-2">
+          {status}
+          {project.dates && <span className="text-sm text-muted tabular-nums">{project.dates}</span>}
+        </div>
+        <p className="d">{project.description}</p>
         <ProjectActions project={project} className="mt-3" />
       </div>
     );

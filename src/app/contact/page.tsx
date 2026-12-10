@@ -57,21 +57,17 @@ export default function Contact() {
           <span>updated <time dateTime={LAST_MODIFIED.contact}>{formatUpdated(LAST_MODIFIED.contact)}</time></span>
         </p>
         <h1 className="page-title">Contact</h1>
-        <p className="sub">
-          Get in touch about an engineering project, a question about the
-          writing, or a professional conversation. I read everything and reply
-          within a week. The form below is the fastest route.
-        </p>
+        <p className="sub">I read everything and reply within a week.</p>
       </header>
 
-      <p className="leading-relaxed text-pretty">
+      <ContactForm />
+
+      <p className="leading-relaxed text-pretty text-sm text-muted">
         Questions about one of the open-source projects, something I wrote, or
         a speaking or professional conversation? Send a note. I am not taking
         client work. Recruiting and other professional conversations are just
         as welcome here.
       </p>
-
-      <ContactForm />
 
       <section className="flex flex-col gap-4 mt-2 pt-8 border-t border-border">
         <h2 className="text-xl font-semibold">Direct</h2>

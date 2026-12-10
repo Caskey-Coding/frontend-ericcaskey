@@ -16,7 +16,7 @@ const websiteJsonLd = {
 
 export default function Home() {
   return (
-    <article className="sr flex flex-col gap-12">
+    <article className="sr dossier-home flex flex-col gap-12">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
@@ -25,32 +25,37 @@ export default function Home() {
       <header className="identity-hero" data-identity="spec">
         <div className="identity-top">
           <div>
-            <p className="identity-prompt">$ whoami</p>
+            <p className="identity-role">Platform engineer</p>
             <h1 className="identity-name">Eric Caskey</h1>
           </div>
           <Headshot
             alt="Eric Caskey, headshot"
             variant="avatar"
+            avatarSize="responsive"
             eager
             className="identity-avatar"
           />
         </div>
-        <dl className="identity-fields">
-          <div>
-            <dt>role:</dt>
-            <dd>Platform engineer</dd>
-          </div>
-        </dl>
-        <p className="mt-6 text-lg leading-relaxed text-pretty" data-intro>
+        <p className="identity-intro text-lg leading-relaxed text-pretty" data-intro>
           I build platforms that help engineers make changes to production
           systems safely and see how their applications are running.
         </p>
         <div className="identity-cta">
-          <Link href="/work#projects" className="sr-btn sr-btn--p">
+          <Link href="/work#projects" className="btn-primary">
             Explore my platform experiments →
           </Link>
         </div>
       </header>
+
+      <aside aria-label="Career context" className="career-context">
+        <p className="eyebrow">Career context</p>
+        <p className="career-current">Senior Software Engineer at Amazon</p>
+        <p className="text-muted">Previously: Prudential Financial</p>
+        <p className="career-disclosure">
+          This site and its projects are personal work, separate from my role
+          at Amazon. No employer endorsement is implied.
+        </p>
+      </aside>
 
       <section id="selected-projects" aria-labelledby="selected-projects-heading" className="flex flex-col gap-4">
         <h2 id="selected-projects-heading" className="text-xl font-semibold [letter-spacing:var(--ls-tight)]">Selected projects</h2>
