@@ -92,12 +92,17 @@ export function ContactForm() {
         />
       </label>
 
+      <p id="contact-confidentiality" className="text-sm text-muted">
+        Please leave confidential details out of your message.
+      </p>
+
       <label className="flex flex-col gap-1 text-sm">
         <span className="text-text font-medium">
           What&apos;s this about?
         </span>
         <textarea
           name="message"
+          aria-describedby="contact-confidentiality"
           required
           minLength={10}
           maxLength={2000}

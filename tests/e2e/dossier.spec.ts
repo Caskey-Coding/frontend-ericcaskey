@@ -46,6 +46,18 @@ test('primary navigation controls provide 44px targets on narrow screens', async
   }
 });
 
+test('Contact associates confidentiality guidance with the message, below the early fields', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/contact');
+  const notice = page.getByText('Please leave confidential details out of your message.', { exact: true });
+  await expect(notice).toBeVisible();
+  await expect(page.getByRole('textbox', { name: "What's this about?" })).toHaveAccessibleDescription('Please leave confidential details out of your message.');
+  const email = (await page.getByRole('textbox', { name: 'Email', exact: true }).boundingBox())!;
+  expect((await notice.boundingBox())!.y).toBeGreaterThan(email.y + email.height);
+  expect(email.y + email.height).toBeLessThan(844);
+  await expect(page.locator('footer').getByRole('link', { name: 'Privacy', exact: true })).toHaveAttribute('href', '/privacy');
+});
+
 for (const theme of ['light', 'dark']) {
   test(`contact pending and honeypot preserve the request contract in ${theme}`, async ({ page }) => {
     let posts = 0;
