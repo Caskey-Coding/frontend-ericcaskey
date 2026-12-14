@@ -22,21 +22,21 @@ test('identity, avatar, and home copy links exist without JavaScript, with no FA
   const hero = page.locator('header.identity-hero[data-identity="spec"]');
   await expect(hero).toHaveCount(1);
   await expect(hero.locator('h1')).toHaveText('Eric Caskey');
-  await expect(hero.locator('p').filter({ hasText: '$ whoami' })).toHaveText('$ whoami');
-  await expect(hero.locator('dl.identity-fields dt')).toHaveText(['role:']);
-  await expect(hero.locator('dl.identity-fields dd')).toHaveText(['Platform engineer']);
+  // 006 R1 supersedes 004's terminal prompt/role syntax and fixed 80px crop.
+  await expect(hero.getByText('Platform engineer', { exact: true })).toBeVisible();
+  await expect(page.getByLabel('Career context')).toContainText('No employer endorsement is implied.');
   await expect(hero.getByRole('link')).toHaveCount(1);
   await expect(hero.getByRole('link', { name: 'Explore my platform experiments →' })).toHaveAttribute('href', '/work#projects');
   const avatar = hero.locator('.identity-avatar img');
-  await expect(avatar).toHaveAttribute('width', '80');
-  await expect(avatar).toHaveAttribute('height', '80');
+  await expect(avatar).toHaveAttribute('width', '160');
+  await expect(avatar).toHaveAttribute('height', '160');
   expect(await avatar.evaluate((image: HTMLImageElement) => ({
     loaded: image.complete && image.naturalWidth > 0,
     smallSource: new URL(image.currentSrc).pathname.startsWith('/eric-caskey-avatar'),
     width: image.getBoundingClientRect().width,
     height: image.getBoundingClientRect().height,
     crop: getComputedStyle(image).objectFit,
-  }))).toEqual({ loaded: true, smallSource: true, width: 80, height: 80, crop: 'cover' });
+  }))).toEqual({ loaded: true, smallSource: true, width: 160, height: 160, crop: 'cover' });
   // Without JavaScript the theme query is never appended, so exact hrefs hold.
   for (const [name, href] of HOME_LINKS) {
     await expect(page.locator('main').getByRole('link', { name, exact: true })).toHaveAttribute('href', href);
@@ -211,7 +211,7 @@ for (const mode of ['light', 'dark'] as const) {
       // Neither is evidence that browser toolbar zoom was changed.
       const geometry = await page.evaluate(() => {
         const targets = [...document.querySelectorAll<HTMLElement>(
-          '.identity-hero h1, .identity-fields dd, .identity-hero [data-intro], .identity-cta a, .identity-avatar img, nav[aria-label="Primary"] a, .theme-toggle',
+          '.identity-hero h1, .identity-role, .identity-hero [data-intro], .identity-cta a, .identity-avatar img, nav[aria-label="Primary"] a, .theme-toggle',
         )];
         return {
           overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
@@ -236,7 +236,7 @@ for (const mode of ['light', 'dark'] as const) {
       expect(geometry.overflow, `${scenario.name}: document overflow`).toBe(false);
       expect(geometry.targets.length).toBeGreaterThanOrEqual(10);
       expect(geometry.targets.filter(target => !target.fits || target.textOverflows || target.clippedBy.length), `${scenario.name}: identity/nav clipping`).toEqual([]);
-      expect((await page.locator('.identity-avatar img').boundingBox())!.width).toBe(80 * scenario.zoom);
+      expect((await page.locator('.identity-avatar img').boundingBox())!.width).toBe((scenario.width <= 640 ? 120 : 160) * scenario.zoom);
 
       const primary = page.locator('.identity-cta a').first();
       for (let step = 0; step < 20 && !await primary.evaluate(element => element === document.activeElement); step++) {

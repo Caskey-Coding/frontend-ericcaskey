@@ -125,7 +125,8 @@ const OPEN_SOURCE_FIRST_ROWS = [
   ['src/app/layout.tsx', 'E2', 'Eric Caskey builds open-source guardrails, evaluation gates, and spec-driven agent workflows for AI-assisted software delivery.'],
   // E3, E4, E5, the claim, E18 and E19 left Home with the owner-approved
   // 2026-11-18 homepage copy (pending a 031 amendment); these rows pin it.
-  ['src/app/page.tsx', 'home 2026-11-18 role', '<dd>Platform engineer</dd>'],
+  // 006 R1 supersedes the terminal dd syntax, preserving the same role.
+  ['src/app/page.tsx', 'home 006 role', '<p className="identity-role">Platform engineer</p>'],
   ['src/app/page.tsx', 'home 2026-11-18 action', 'Explore my platform experiments →'],
   ['src/app/page.tsx', 'home 2026-11-18 Loop Harness link', '<a href="https://github.com/CaskeyCoding/loop-harness" rel="noopener">Inspect the protocol</a>'],
   ['src/app/page.tsx', 'home 2026-11-18 SpecSelf link', '<CrossSiteLink href="https://specself.ai/start/" rel="noopener">Try the worked example</CrossSiteLink>'],

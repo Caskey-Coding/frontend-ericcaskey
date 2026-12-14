@@ -67,7 +67,7 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4 mt-6" noValidate>
+    <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
       <label className="flex flex-col gap-1 text-sm">
         <span className="text-text font-medium">Your name</span>
         <input
@@ -92,12 +92,17 @@ export function ContactForm() {
         />
       </label>
 
+      <p id="contact-confidentiality" className="text-sm text-muted">
+        Please leave confidential details out of your message.
+      </p>
+
       <label className="flex flex-col gap-1 text-sm">
         <span className="text-text font-medium">
           What&apos;s this about?
         </span>
         <textarea
           name="message"
+          aria-describedby="contact-confidentiality"
           required
           minLength={10}
           maxLength={2000}

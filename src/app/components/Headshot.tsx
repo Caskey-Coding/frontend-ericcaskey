@@ -3,11 +3,13 @@ interface HeadshotProps {
   eager?: boolean;
   className?: string;
   variant?: 'portrait' | 'avatar';
+  avatarSize?: 'compact' | 'responsive';
 }
 
-export function Headshot({ alt, eager = false, className, variant = 'portrait' }: HeadshotProps) {
+export function Headshot({ alt, eager = false, className, variant = 'portrait', avatarSize = 'compact' }: HeadshotProps) {
   const avatar = variant === 'avatar';
-  const sizes = avatar ? '80px' : '(max-width: 640px) 80vw, 360px';
+  const responsive = avatar && avatarSize === 'responsive';
+  const sizes = avatar ? (responsive ? '(max-width: 640px) 120px, 160px' : '80px') : '(max-width: 640px) 80vw, 360px';
   const sources = (format: string) => avatar
     ? `/eric-caskey-avatar-160.${format} 160w, /eric-caskey-avatar-320.${format} 320w`
     : `/eric-caskey-600.${format} 600w, /eric-caskey-1200.${format} 1200w`;
@@ -32,12 +34,12 @@ export function Headshot({ alt, eager = false, className, variant = 'portrait' }
         alt={alt}
         loading={eager ? 'eager' : 'lazy'}
         fetchPriority={eager && !avatar ? 'high' : 'auto'}
-        width={avatar ? 80 : 1200}
-        height={avatar ? 80 : 1600}
+        width={avatar ? (responsive ? 160 : 80) : 1200}
+        height={avatar ? (responsive ? 160 : 80) : 1600}
         style={{
           display: 'block',
-          width: avatar ? '80px' : '100%',
-          height: avatar ? '80px' : 'auto',
+          width: avatar && !responsive ? '80px' : '100%',
+          height: avatar && !responsive ? '80px' : 'auto',
           aspectRatio: avatar ? '1' : '3 / 4',
           objectFit: 'cover',
           borderRadius: '0.5rem',

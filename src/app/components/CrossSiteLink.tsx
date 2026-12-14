@@ -5,7 +5,7 @@ import { withThemeQuery } from '../lib/theme';
 
 type Props = AnchorHTMLAttributes<HTMLAnchorElement> & { href: string };
 
-/** Anchor for outbound cross-site links that appends ?theme={current} at click time. */
+/** Keep outbound hrefs current for clicks, copy-link and open-in-new-tab. */
 export function CrossSiteLink({ href, children, ...rest }: Props) {
   const ref = useRef<HTMLAnchorElement | null>(null);
 
@@ -16,9 +16,12 @@ export function CrossSiteLink({ href, children, ...rest }: Props) {
       el.href = withThemeQuery(href);
     };
     sync();
+    const observer = new MutationObserver(sync);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     el.addEventListener('mouseenter', sync);
     el.addEventListener('focus', sync);
     return () => {
+      observer.disconnect();
       el.removeEventListener('mouseenter', sync);
       el.removeEventListener('focus', sync);
     };
