@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { ValuesList } from '../components/ValuesList';
 import { Headshot } from '../components/Headshot';
 import { CrossSiteLink } from '../components/CrossSiteLink';
-import { ogImage } from '../lib/og';
+import { ogAboutImage } from '../lib/og';
 import { BreadcrumbJsonLd } from '../components/BreadcrumbJsonLd';
 
 export const metadata: Metadata = {
@@ -18,7 +18,11 @@ export const metadata: Metadata = {
     description:
       "Career narrative, values, and the mission behind Eric Caskey's platform engineering work.",
     url: 'https://ericcaskey.com/about',
-    images: [ogImage],
+    images: [ogAboutImage],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: [ogAboutImage.url],
   },
   alternates: { canonical: '/about' },
 };
@@ -174,6 +178,19 @@ export default function About() {
           Outside of engineering: a dad, a marathoner, and a constant reader on AI and distributed systems.
         </p>
       </section>
+
+      <figure className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[#13130f]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/dossier/about-quiet-infrastructure.webp"
+          alt="Architectural cross-section showing layered bedrock strata supporting trussed infrastructure and concentric monitoring rings"
+          width={1344}
+          height={756}
+          loading="lazy"
+          decoding="async"
+          className="block w-full h-auto aspect-[16/9] object-cover"
+        />
+      </figure>
 
       <section className="flex flex-col gap-5">
         <h2 className="text-xl font-semibold [letter-spacing:var(--ls-tight)]">Values</h2>

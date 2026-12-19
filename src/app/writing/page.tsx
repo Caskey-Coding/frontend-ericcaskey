@@ -2,7 +2,7 @@ import { LAST_MODIFIED, formatUpdated } from '../lib/lastModified';
 import type { Metadata } from 'next';
 import { CrossSiteLink } from '../components/CrossSiteLink';
 import { ExternalLinkIcon } from '../components/ExternalLinkIcon';
-import { ogImage } from '../lib/og';
+import { ogWritingImage } from '../lib/og';
 import { BreadcrumbJsonLd } from '../components/BreadcrumbJsonLd';
 import writingShelf from '../../data/writing-shelf.json';
 
@@ -18,7 +18,11 @@ export const metadata: Metadata = {
     description:
       'Selected essays by Eric Caskey on software engineering, running, and family.',
     url: 'https://ericcaskey.com/writing',
-    images: [ogImage],
+    images: [ogWritingImage],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: [ogWritingImage.url],
   },
   alternates: { canonical: '/writing' },
 };
@@ -128,6 +132,19 @@ export default function Writing() {
           .
         </p>
       </header>
+
+      <figure className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[#13130f]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/dossier/writing-systems-notebook.webp"
+          alt="Editorial technical plate showing layered archival specification sheets, subtle elevation contours, and emerald structural lines"
+          width={1344}
+          height={756}
+          loading="eager"
+          decoding="async"
+          className="block w-full h-auto aspect-[16/9] object-cover"
+        />
+      </figure>
 
       <section className="flex flex-col border-t border-border">
         {essays.map((e) => (
