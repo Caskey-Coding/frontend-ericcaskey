@@ -4,7 +4,7 @@ import { TimelineItem } from '../components/TimelineItem';
 import { ProjectCard } from '../components/ProjectCard';
 import { employers, personalProjects } from '../lib/work';
 import { CrossSiteLink } from '../components/CrossSiteLink';
-import { ogImage } from '../lib/og';
+import { ogWorkImage } from '../lib/og';
 import { BreadcrumbJsonLd } from '../components/BreadcrumbJsonLd';
 
 export const metadata: Metadata = {
@@ -19,7 +19,11 @@ export const metadata: Metadata = {
     description:
       'Where Eric Caskey has built platforms, infrastructure, and safety-critical systems. Amazon, Prudential Financial, Caskey Coding LLC, NJ Army National Guard.',
     url: 'https://ericcaskey.com/work',
-    images: [ogImage],
+    images: [ogWorkImage],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: [ogWorkImage.url],
   },
   alternates: { canonical: '/work' },
 };
@@ -149,6 +153,19 @@ export default function Work() {
           ))}
         </div>
       </section>
+
+      <figure className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[#13130f]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/dossier/work-guardrail-architecture.webp"
+          alt="Architectural diagram of automated workflow streams passing through layered safety verification gates into a balanced distributed platform"
+          width={1344}
+          height={756}
+          loading="lazy"
+          decoding="async"
+          className="block w-full h-auto aspect-[16/9] object-cover"
+        />
+      </figure>
 
       {/* The home hero primary action targets /work#projects. */}
       <section id="projects" className="flex flex-col gap-5" aria-labelledby="projects-heading">

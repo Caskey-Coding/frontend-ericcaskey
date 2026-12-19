@@ -13,3 +13,24 @@ export const ogImage = {
   height: 630,
   alt: OG_IMAGE_ALT,
 };
+
+export const ogWorkImage = {
+  url: '/og/work.png',
+  width: 1200,
+  height: 630,
+  alt: 'Eric Caskey: Work. Career in platforms and infrastructure, plus personal open-source builds.',
+};
+
+export const ogWritingImage = {
+  url: '/og/writing.png',
+  width: 1200,
+  height: 630,
+  alt: 'Eric Caskey: Selected writing on systems engineering, spec-driven development, and AI reliability.',
+};
+
+export const ogAboutImage = {
+  url: '/og/about.png',
+  width: 1200,
+  height: 630,
+  alt: 'About Eric Caskey: platform engineering background, values, and open-source work.',
+};
