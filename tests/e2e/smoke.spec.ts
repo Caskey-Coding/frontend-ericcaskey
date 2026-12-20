@@ -57,3 +57,20 @@ test('cross-site links to caskeycoding.com use the theme handoff', async ({ page
   const links = page.locator('a[href*="caskeycoding.com"]');
   await expect(links.first(), 'expected at least one caskeycoding.com link').toBeAttached();
 });
+
+test('internal=1 strips query param, persists GA4 exclusion flag, and internal=0 clears it', async ({ page }) => {
+  await page.goto('/?internal=1');
+  await expect(page).toHaveURL(/\/$/);
+  await expect
+    .poll(() => page.evaluate(() => localStorage.getItem('caskey-internal-traffic')))
+    .toBe('1');
+  await expect
+    .poll(() => page.evaluate(() => (window as unknown as Record<string, unknown>)['ga-disable-G-01C9GQ8W3Q']))
+    .toBe(true);
+
+  await page.goto('/?keep=yes&internal=0#main');
+  await expect(page).toHaveURL(/\/\?keep=yes#main$/);
+  await expect
+    .poll(() => page.evaluate(() => localStorage.getItem('caskey-internal-traffic')))
+    .toBeNull();
+});

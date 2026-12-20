@@ -6,11 +6,15 @@ import { test, expect } from '@playwright/test';
 // the FEED-sourced titles/dates. The whole point of the feature is that the
 // shelf tracks the canonical blog rather than a hardcoded copy that drifts.
 
-// The six expected titles, as published in the feed (note entry 4: the feed
+// The ten expected titles, as published in the feed (note entry 8: the feed
 // title "Building a Personal Finance Reviewer..." replaces the previously
 // hardcoded "Building an AI Finance App").
 const EXPECTED_TITLES = [
+  'Spec-Driven Folder Structure: Keeping It Trustworthy',
+  'One app instead of three: ten days with Orca, the open-source agent workspace',
+  'Coding agent rules that hold, and the guard that did not',
   'The Marathon I Wanted My Kids to See',
+  'Spec-Driven Development Folder Structure: Template and Example',
   'Pricing 215 million options a second with SIMD C++',
   "Best Feature Is Saying 'I Don't Know'", // Ballast (apostrophes)
   'Building a Personal Finance Reviewer: What Survived the Rewrite',
@@ -18,22 +22,38 @@ const EXPECTED_TITLES = [
   'Spec-Driven Development and the Folder Architecture That Makes It Work',
 ];
 
-test('/writing renders the six curated essays with feed-sourced titles', async ({
+test('/writing renders the ten curated essays with feed-sourced titles', async ({
   page,
 }) => {
   const response = await page.goto('/writing');
   expect(response, 'no response for /writing').not.toBeNull();
   expect(response!.status(), '/writing returned non-200').toBe(200);
 
-  // Exactly six essay rows (each essay is one h2 heading in the shelf).
+  // Exactly ten essay rows (each essay is one h2 heading in the shelf).
   const headings = page.locator('article section h2');
-  await expect(headings, 'expected exactly six essay rows').toHaveCount(6);
-  await expect(headings.first()).toHaveText('The Marathon I Wanted My Kids to See');
-  await expect(page.locator('article header .coord')).toContainText('6 selected');
+  await expect(headings, 'expected exactly ten essay rows').toHaveCount(10);
+  await expect(headings.first()).toHaveText(
+    'Spec-Driven Folder Structure: Keeping It Trustworthy',
+  );
+  await expect(page.locator('article header .coord')).toContainText('10 selected');
 
-  const marathonLink = page.locator('article section a').first();
+  const newestLink = page.locator('article section a').first();
   // CrossSiteLink adds the active theme after hydration; the destination
   // must still be the exact canonical post.
+  const newestUrl = new URL((await newestLink.getAttribute('href'))!);
+  newestUrl.searchParams.delete('theme');
+  expect(newestUrl.href).toBe(
+    'https://caskeycoding.com/blog/spec-driven-folder-structure-keeping-it-trustworthy',
+  );
+  await expect(newestLink.locator('p')).toHaveText([
+    'December 16, 2026',
+    'Five months after publishing my folder architecture, I audited what drifted in a 1,300-file spec repo and built the mechanical checks that keep it honest.',
+    'Caskey Coding',
+  ]);
+
+  const marathonLink = page.locator(
+    'article section a[href*="the-marathon-i-wanted-my-kids-to-see"]',
+  );
   const marathonUrl = new URL((await marathonLink.getAttribute('href'))!);
   marathonUrl.searchParams.delete('theme');
   expect(marathonUrl.href).toBe(
@@ -54,7 +74,7 @@ test('/writing renders the six curated essays with feed-sourced titles', async (
 
   // Every row links to its caskeycoding.com/blog post.
   const postLinks = page.locator('a[href*="caskeycoding.com/blog/"]');
-  expect(await postLinks.count(), 'expected at least six blog links').toBeGreaterThanOrEqual(6);
+  expect(await postLinks.count(), 'expected at least ten blog links').toBeGreaterThanOrEqual(10);
 });
 
 test('/writing reflects the feed, not the stale hardcoded copy', async ({

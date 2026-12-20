@@ -92,8 +92,34 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               {`
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){dataLayer.push(arguments);}
-                gtag('js', new Date());
-                gtag('config', '${gaId}');
+                var isInternal = false;
+                try {
+                  var u = new URL(window.location.href);
+                  if (u.searchParams.has('internal')) {
+                    var q = u.searchParams.get('internal');
+                    try {
+                      if (q === '1') {
+                        localStorage.setItem('caskey-internal-traffic', '1');
+                      } else if (q === '0') {
+                        localStorage.removeItem('caskey-internal-traffic');
+                      }
+                    } catch (e) {}
+                    u.searchParams.delete('internal');
+                    var next = u.pathname + (u.searchParams.toString() ? '?' + u.searchParams : '') + u.hash;
+                    window.history.replaceState(null, '', next);
+                  }
+                  isInternal = localStorage.getItem('caskey-internal-traffic') === '1';
+                } catch (e) {}
+                if (
+                  (window.location.hostname === 'ericcaskey.com' ||
+                    window.location.hostname === 'www.ericcaskey.com') &&
+                  !isInternal
+                ) {
+                  gtag('js', new Date());
+                  gtag('config', '${gaId}');
+                } else {
+                  window['ga-disable-${gaId}'] = true;
+                }
               `}
             </Script>
           </>
