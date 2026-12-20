@@ -1,4 +1,4 @@
-# Eric Caskey, full text (manually updated 2026-12-10 to match the page sources)
+# Eric Caskey, full text (manually updated 2026-12-19 to match the page sources)
 
 # Home (https://ericcaskey.com/)
 
@@ -59,7 +59,7 @@ My last year there, from July 2021, was as a Cloud Engineer in Site Reliability 
 
 In June 2022 I joined Amazon, where I built a monitoring lifecycle platform that onboarded more than 2,750 application stages and brought 3 million monitors under standardized management, and hired and mentored eight new-to-industry engineers in New York. In August 2024 I moved into my current role as a Senior Software Engineer on a platform team, architecting a multi-region workflow orchestration control plane whose guardrails have run 500,000 cumulative safety checks, validating every change before it lands. Since then I have mentored engineers on three continents. The lesson carried over from Prudential intact: the platforms worth building are the ones that stay quiet while everything they watch does not.
 
-Outside work I carry the same convictions into an engineering team of one: one engineer, a fleet of AI coding agents, and a spec-driven method where every feature starts as a written spec and nothing merges until it passes the same gate the pipeline runs. Caskey Coding carries the case studies, a lesson series that teaches the setup one file at a time, the numbers posts that count what it produces and what it costs, and backtests that report what did not work. The builds include Ballast, an open-source RAG system engineered to refuse when it should; SpecSelf, a spec-driven operating system for a life whose agents read but never write; a C++ options engine tuned to 215 million prices a second; and AI finance tools where the model narrates numbers it is never allowed to derive. The selected builds are on the work page (https://ericcaskey.com/work); the full writeups live on Caskey Coding.
+Outside work I carry the same convictions into an engineering team of one: one engineer, a fleet of AI coding agents, and a spec-driven method where every feature starts as a written spec and nothing merges until it passes the same gate the pipeline runs. Caskey Coding carries the case studies, a lesson series that teaches the setup one file at a time, architecture guides that show how the repo stays organized, and backtests that report what did not work. The builds include Ballast, an open-source RAG system engineered to refuse when it should; SpecSelf, a spec-driven operating system for a life whose agents read but never write; a C++ options engine tuned to 215 million prices a second; and AI finance tools where the model narrates numbers it is never allowed to derive. The selected builds are on the work page (https://ericcaskey.com/work); the full writeups live on Caskey Coding.
 
 Along the way I ran a New Jersey WordPress shop called Caskey Coding from 2015 to 2018 (ten sites for small businesses and community organizations), and served six years as a Military Police Officer in the 50th Brigade of the NJ Army National Guard, including a 2012 Superstorm Sandy activation where I safeguarded the distribution of 241,000 gallons of FEMA fuel for nearly a month.
 
@@ -148,11 +148,26 @@ Read the architectural decisions and tradeoffs in my public case studies (https:
 
 # Writing (https://ericcaskey.com/writing)
 
-Essays · 5 selected · caskeycoding.com
+Essays · 10 selected · caskeycoding.com
 
 Selected writing
 
-I write about low-latency C++, spec-driven development, distributed-system safety, and AI reliability. These five essays follow the implementation decisions and measurements behind the work. The full archive is on Caskey Coding (https://caskeycoding.com/blog).
+I write about low-latency C++, spec-driven development, distributed-system safety, and AI reliability, alongside personal essays about running and family. The full archive is on Caskey Coding (https://caskeycoding.com/blog).
+
+December 16, 2026 · Spec-Driven Folder Structure: Keeping It Trustworthy (https://caskeycoding.com/blog/spec-driven-folder-structure-keeping-it-trustworthy)
+Five months after publishing my folder architecture, I audited what drifted in a 1,300-file spec repo and built the mechanical checks that keep it honest.
+
+November 27, 2026 · One app instead of three: ten days with Orca, the open-source agent workspace (https://caskeycoding.com/blog/orca-agent-workspace-review)
+Ten days running parallel AI coding agents across isolated git worktrees: what held up, what broke, and which human gates still matter.
+
+November 12, 2026 · Coding agent rules that hold, and the guard that did not (https://caskeycoding.com/blog/the-rules-my-coding-agents-work-under)
+The standing rules, verification gates, and escalation boundaries every coding agent in my fleet has to follow before touching code.
+
+November 2, 2026 · The Marathon I Wanted My Kids to See (https://caskeycoding.com/blog/the-marathon-i-wanted-my-kids-to-see)
+A return to running, a New York finish, and the example I wanted to set for my kids.
+
+July 31, 2026 · Spec-Driven Development Folder Structure: Template and Example (https://caskeycoding.com/blog/lesson-1-the-spec-directory)
+Lesson 1 of An Engineering Team of One: how one written spec directory turns a solo developer and a fleet of coding agents into a repeatable system.
 
 July 9, 2026 · Pricing 215 million options a second with SIMD C++ (https://caskeycoding.com/blog/pricing-215-million-options-a-second)
 A clean C++ options pricer, tuned from 15 to 215 million prices a second. Most of my speedup assumptions died one measurement at a time.

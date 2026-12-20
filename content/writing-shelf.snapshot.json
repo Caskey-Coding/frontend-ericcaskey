@@ -2,9 +2,29 @@
   "_comment": "EC-WRITING-1 committed fallback for scripts/fetch-writing-feed.mjs. Regenerate with: node scripts/fetch-writing-feed.mjs --write-snapshot",
   "posts": [
     {
+      "slug": "spec-driven-folder-structure-keeping-it-trustworthy",
+      "title": "Spec-Driven Folder Structure: Keeping It Trustworthy",
+      "date": "2026-12-16"
+    },
+    {
+      "slug": "orca-agent-workspace-review",
+      "title": "One app instead of three: ten days with Orca, the open-source agent workspace",
+      "date": "2026-11-27"
+    },
+    {
+      "slug": "the-rules-my-coding-agents-work-under",
+      "title": "Coding agent rules that hold, and the guard that did not",
+      "date": "2026-11-12"
+    },
+    {
       "slug": "the-marathon-i-wanted-my-kids-to-see",
       "title": "The Marathon I Wanted My Kids to See",
       "date": "2026-11-02"
+    },
+    {
+      "slug": "lesson-1-the-spec-directory",
+      "title": "Spec-Driven Development Folder Structure: Template and Example",
+      "date": "2026-07-31"
     },
     {
       "slug": "pricing-215-million-options-a-second",

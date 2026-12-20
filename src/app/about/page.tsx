@@ -155,8 +155,8 @@ export default function About() {
           one: one engineer, a fleet of AI coding agents, and a spec-driven
           method where every feature starts as a written spec and nothing
           merges until it passes the same gate the pipeline runs. Caskey Coding carries the case studies, a lesson
-          series that teaches the setup one file at a time, the numbers posts
-          that count what it produces and what it costs, and backtests that
+          series that teaches the setup one file at a time, architecture guides
+          that show how the repo stays organized, and backtests that
           report what did not work. The builds include Ballast, an open-source
           RAG system engineered to refuse when it should; SpecSelf, a
           spec-driven operating system for a life whose agents read but never

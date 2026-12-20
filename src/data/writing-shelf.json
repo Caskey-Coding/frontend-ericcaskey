@@ -1,10 +1,34 @@
 {
   "essays": [
     {
+      "title": "Spec-Driven Folder Structure: Keeping It Trustworthy",
+      "url": "https://caskeycoding.com/blog/spec-driven-folder-structure-keeping-it-trustworthy",
+      "publishedDate": "December 16, 2026",
+      "editorNote": "Five months after publishing my folder architecture, I audited what drifted in a 1,300-file spec repo and built the mechanical checks that keep it honest."
+    },
+    {
+      "title": "One app instead of three: ten days with Orca, the open-source agent workspace",
+      "url": "https://caskeycoding.com/blog/orca-agent-workspace-review",
+      "publishedDate": "November 27, 2026",
+      "editorNote": "Ten days running parallel AI coding agents across isolated git worktrees: what held up, what broke, and which human gates still matter."
+    },
+    {
+      "title": "Coding agent rules that hold, and the guard that did not",
+      "url": "https://caskeycoding.com/blog/the-rules-my-coding-agents-work-under",
+      "publishedDate": "November 12, 2026",
+      "editorNote": "The standing rules, verification gates, and escalation boundaries every coding agent in my fleet has to follow before touching code."
+    },
+    {
       "title": "The Marathon I Wanted My Kids to See",
       "url": "https://caskeycoding.com/blog/the-marathon-i-wanted-my-kids-to-see",
       "publishedDate": "November 2, 2026",
       "editorNote": "A return to running, a New York finish, and the example I wanted to set for my kids."
+    },
+    {
+      "title": "Spec-Driven Development Folder Structure: Template and Example",
+      "url": "https://caskeycoding.com/blog/lesson-1-the-spec-directory",
+      "publishedDate": "July 31, 2026",
+      "editorNote": "Lesson 1 of An Engineering Team of One: how one written spec directory turns a solo developer and a fleet of coding agents into a repeatable system."
     },
     {
       "title": "Pricing 215 million options a second with SIMD C++",

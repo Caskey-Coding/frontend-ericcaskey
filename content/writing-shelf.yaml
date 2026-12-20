@@ -11,8 +11,16 @@
 # build. Each `note` is a double-quoted string. Changing membership or a note
 # is an editorial decision (owner territory).
 essays:
+  - slug: spec-driven-folder-structure-keeping-it-trustworthy
+    note: "Five months after publishing my folder architecture, I audited what drifted in a 1,300-file spec repo and built the mechanical checks that keep it honest."
+  - slug: orca-agent-workspace-review
+    note: "Ten days running parallel AI coding agents across isolated git worktrees: what held up, what broke, and which human gates still matter."
+  - slug: the-rules-my-coding-agents-work-under
+    note: "The standing rules, verification gates, and escalation boundaries every coding agent in my fleet has to follow before touching code."
   - slug: the-marathon-i-wanted-my-kids-to-see
     note: "A return to running, a New York finish, and the example I wanted to set for my kids."
+  - slug: lesson-1-the-spec-directory
+    note: "Lesson 1 of An Engineering Team of One: how one written spec directory turns a solo developer and a fleet of coding agents into a repeatable system."
   - slug: pricing-215-million-options-a-second
     note: "A clean C++ options pricer, tuned from 15 to 215 million prices a second. Most of my speedup assumptions died one measurement at a time."
   - slug: ballast-an-llm-that-says-i-dont-know
