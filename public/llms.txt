@@ -1,10 +1,10 @@
 # Eric Caskey
 
-Senior Software Engineer at Amazon. I build the systems other engineers depend on.
+> Senior Software Engineer at Amazon. I build the systems other engineers depend on.
 
 Fifteen years in enterprise infrastructure. I joined Amazon in June 2022 and have held the Senior Software Engineer title since August 2024. There I architect a workflow orchestration platform whose guardrails have run 500,000 cumulative safety checks, and own the monitoring platform that keeps 3 million monitors standardized across 2,750+ application stages. From April 2013 to June 2022 I worked at Prudential Financial, moving from Remote Access Analyst to Senior Remote Access SRE to Cloud Engineer in Site Reliability Engineering. There I built the MFA self-service portal used over 18,000 times in six languages and kept the VPN running for 60,000 corporate users through the early months of COVID.
 
-This site covers the person and the career: employment history, how to reach me, a short reading shelf. I write up what I build at caskeycoding.com (https://caskeycoding.com): case studies with the design decisions and the limits, a lesson series on running an engineering team of one, and a lab of working experiments. The open-source projects are personal work, separate from my role at Amazon. The Amazon and Prudential work described here is employment and implies no employer endorsement.
+This site covers the person and the career: employment history, how to reach me, a short reading shelf. I write up what I build at [caskeycoding.com](https://caskeycoding.com): case studies with the design decisions and the limits, a lesson series on running an engineering team of one, and a lab of working experiments. The open-source projects are personal work, separate from my role at Amazon. The Amazon and Prudential work described here is employment and implies no employer endorsement.
 
 ## Key Facts
 
@@ -18,27 +18,37 @@ This site covers the person and the career: employment history, how to reach me,
 - Safety: 500,000 cumulative safety checks run by the orchestration platform's guardrails
 - Continuity: 60,000 corporate users kept online through the early months of COVID
 - Automation: 200,000+ administrative actions automated; MFA self-service portal used 18,000+ times in six languages
-- Open-source projects and writing: Caskey Coding, https://caskeycoding.com
+- Open-source projects and writing: [Caskey Coding](https://caskeycoding.com)
 - Independent builds: a spec-driven engineering platform (https://caskeycoding.com/case-studies/sdd-platform), Ballast (shipped, public versioned release; https://caskeycoding.com/case-studies/ballast), Loop Harness (shipped, public versioned release; https://github.com/CaskeyCoding/loop-harness), SpecSelf (active, evolving spec; https://specself.ai), the Finance Reviewer (https://caskeycoding.com/lab/investment-committee), Marathon Coach (https://caskeycoding.com/lab/marathon-coach)
-- Contact: https://ericcaskey.com/contact
+- Contact: [ericcaskey.com/contact](https://ericcaskey.com/contact)
+- Claude: https://claude.ai/u/ericcaskey
 - Canonical entity id: https://ericcaskey.com/#person
 
-Independent builds include a spec-driven engineering platform, one engineer and a fleet of AI coding agents behind an attested merge gate, written up at https://caskeycoding.com/case-studies/sdd-platform; Ballast, an open-source RAG system with a guardrails gateway, engineered to refuse when it should; SpecSelf, a spec-driven personal operating system; and the Finance Reviewer, which presents deterministic factor scores narrated through six investor perspectives.
+Independent builds include a [spec-driven engineering platform](https://caskeycoding.com/case-studies/sdd-platform), one engineer and a fleet of AI coding agents behind an attested merge gate; [Ballast](https://caskeycoding.com/case-studies/ballast), an open-source RAG system with a guardrails gateway, engineered to refuse when it should; [Loop Harness](https://github.com/CaskeyCoding/loop-harness), a shipped, public versioned release for coding agent loop workflows; [SpecSelf](https://specself.ai), a spec-driven personal operating system; the [Finance Reviewer](https://caskeycoding.com/lab/investment-committee), which presents deterministic factor scores narrated through six investor perspectives; and [Marathon Coach](https://caskeycoding.com/lab/marathon-coach).
 
-- Home: https://ericcaskey.com
-- About: https://ericcaskey.com/about
-- Work: https://ericcaskey.com/work
-- Writing: https://ericcaskey.com/writing
-- Contact: https://ericcaskey.com/contact
-- Contact form: https://ericcaskey.com/contact (replies within a week)
-- Privacy: https://ericcaskey.com/privacy
-- Caskey Coding: https://caskeycoding.com
-- Claude: https://claude.ai/u/ericcaskey
-- Public MCP guide: https://caskeycoding.com/mcp
-- Full text: https://ericcaskey.com/llms-full.txt
+## Site Pages
+
+- [Home](https://ericcaskey.com): Overview, career context, and selected projects
+- [About](https://ericcaskey.com/about): Career narrative, values, and background
+- [Work](https://ericcaskey.com/work): Experience timeline and selected builds
+- [Writing](https://ericcaskey.com/writing): Selected essays on software engineering, running, and family
+- [Contact](https://ericcaskey.com/contact): Contact form (replies within a week)
+- [Privacy](https://ericcaskey.com/privacy): Analytics, contact form handling, and theme preferences
+- [Full text](https://ericcaskey.com/llms-full.txt): Complete site copy in a single Markdown document
+
+## Independent Builds & Profiles
+
+- [Caskey Coding](https://caskeycoding.com): Case studies, engineering essays, and lab experiments
+- [Spec-driven engineering platform](https://caskeycoding.com/case-studies/sdd-platform): Case study on one engineer and a fleet of AI coding agents behind an attested merge gate
+- [Ballast](https://caskeycoding.com/case-studies/ballast): Open-source RAG system with a guardrails gateway, engineered to refuse when it should
+- [Loop Harness](https://github.com/CaskeyCoding/loop-harness): Versioned backlog schema and loop protocol for coding agents
+- [SpecSelf](https://specself.ai): Spec-driven personal operating system
+- [Finance Reviewer](https://caskeycoding.com/lab/investment-committee): Deterministic factor scores narrated through six investor perspectives
+- [Marathon Coach](https://caskeycoding.com/lab/marathon-coach): Grounded AI marathon training plans with Garmin integration
+- [Claude](https://claude.ai/u/ericcaskey): Public Claude profile
 
 ## Public MCP
 
-- Endpoint: https://mcp.caskeycoding.com/mcp (Streamable HTTP, JSON-RPC 2.0, v1.3.0, anonymous read-only)
-- Documentation: https://caskeycoding.com/mcp
+- [Public MCP Endpoint](https://mcp.caskeycoding.com/mcp): Streamable HTTP, JSON-RPC 2.0, v1.3.0, anonymous read-only
+- [Public MCP Documentation](https://caskeycoding.com/mcp): Guide and tool reference
 - Capabilities: 12 live read-only tools for searching and retrieving Eric Caskey's published writing and case studies on caskeycoding.com, plus deterministic textbook math tools. No account or API key required.

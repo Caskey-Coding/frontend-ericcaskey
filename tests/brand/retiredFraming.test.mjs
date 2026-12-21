@@ -330,6 +330,16 @@ test('llms.txt and llms-full.txt include the live Public MCP server and docs URL
   }
 });
 
+test('llms.txt starts with # Eric Caskey and contains standard Markdown links', () => {
+  const llms = readFileSync(join(root, 'public/llms.txt'), 'utf8');
+  assert.match(llms, /^# Eric Caskey\r?\n/, 'public/llms.txt must start with "# Eric Caskey"');
+  const markdownLinks = [...llms.matchAll(/\[[^\]]+\]\(https:\/\/[^)\s]+\)/g)];
+  assert.ok(
+    markdownLinks.length >= 10,
+    `public/llms.txt must contain standard Markdown [label](https://...) links (found ${markdownLinks.length})`,
+  );
+});
+
 test('/contact includes the Claude handle row while other pages and footer stay uncluttered', () => {
   const contact = readFileSync(join(root, 'src/app/contact/page.tsx'), 'utf8');
   for (const snippet of [

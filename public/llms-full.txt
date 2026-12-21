@@ -1,6 +1,6 @@
 # Eric Caskey, full text (manually updated 2026-12-21 to match the page sources)
 
-# Home (https://ericcaskey.com/)
+## [Home](https://ericcaskey.com/)
 
 Platform engineer
 
@@ -8,7 +8,7 @@ Eric Caskey
 
 I build platforms that help engineers make changes to production systems safely and see how their applications are running.
 
-Explore my platform experiments → (https://ericcaskey.com/work#projects)
+[Explore my platform experiments →](https://ericcaskey.com/work#projects)
 
 Career context
 
@@ -21,25 +21,25 @@ Selected projects
 
 Loop Harness gives a coding agent one backlog item at a time. The item carries the checks it has to pass and identifies work that needs a human. The backlog format and the rules for running the loop are both public.
 
-Inspect the protocol (https://github.com/CaskeyCoding/loop-harness)
+[Inspect the protocol](https://github.com/CaskeyCoding/loop-harness)
 
 SpecSelf lets me keep principles, goals, and decisions in plain Markdown. An agent can point out that a project serves none of my goals. I decide whether to change the project or reconsider the goal. You can try a weekly review with fictional data before writing anything about yourself.
 
-Try the worked example (https://specself.ai/start/)
+[Try the worked example](https://specself.ai/start/)
 
 Writing
 
 I write about the decisions behind the software. One essay follows a C++ options pricer through the measurements that changed how I optimized it. Another uses Ballast, a small question-answering app, to show how I tested whether its answers held up against its sources.
 
-Browse selected writing (https://ericcaskey.com/writing)
+[Browse selected writing](https://ericcaskey.com/writing)
 
 Get in touch
 
 If you want to talk about platform engineering, speaking, or something I wrote, I'd like to hear from you. I read every message and reply within a week.
 
-Send me a note (https://ericcaskey.com/contact)
+[Send me a note](https://ericcaskey.com/contact)
 
-# About (https://ericcaskey.com/about)
+## [About](https://ericcaskey.com/about)
 
 Background · new jersey · since 2011
 
@@ -51,7 +51,7 @@ I am an AI reliability engineer and open-source builder. On my own time, I desig
 
 That work builds on fifteen years in enterprise infrastructure. I am a Senior Software Engineer at Amazon, where I architect a workflow orchestration platform that gates every automated operation behind concurrent safety checks, and I previously spent nine years at Prudential Financial. The open-source projects are personal work, separate from that role.
 
-I came into tech in 2011 through Workforce Opportunity Services (https://medium.com/@wforceorg/success-story-eric-caskey-prudential-financial-d2d2e7258f49), placed at Prudential Financial while I was still serving in the NJ Army National Guard, and taught myself to code on the job. By 2013 I was the Remote Access Analyst: Tier 3 help desk work with a side project generating QR codes for MFA enrollment. That side project ran for eight years and produced over 300,000 activation codes. It also settled which job I wanted: the engineering one, not the support one.
+I came into tech in 2011 through [Workforce Opportunity Services](https://medium.com/@wforceorg/success-story-eric-caskey-prudential-financial-d2d2e7258f49), placed at Prudential Financial while I was still serving in the NJ Army National Guard, and taught myself to code on the job. By 2013 I was the Remote Access Analyst: Tier 3 help desk work with a side project generating QR codes for MFA enrollment. That side project ran for eight years and produced over 300,000 activation codes. It also settled which job I wanted: the engineering one, not the support one.
 
 From there I moved up through Remote Access SRE and Senior Remote Access SRE at Prudential, where I built the MFA self-service portal used more than 18,000 times in six languages, automated over 200,000 administrative actions, and kept the VPN running for 60,000 corporate users through the early months of COVID. Most of that work was figuring out how to make safety-critical infrastructure quiet: how to remove failure modes rather than paper over them.
 
@@ -59,7 +59,7 @@ My last year there, from July 2021, was as a Cloud Engineer in Site Reliability 
 
 In June 2022 I joined Amazon, where I built a monitoring lifecycle platform that onboarded more than 2,750 application stages and brought 3 million monitors under standardized management, and hired and mentored eight new-to-industry engineers in New York. In August 2024 I moved into my current role as a Senior Software Engineer on a platform team, architecting a multi-region workflow orchestration control plane whose guardrails have run 500,000 cumulative safety checks, validating every change before it lands. Since then I have mentored engineers on three continents. The lesson carried over from Prudential intact: the platforms worth building are the ones that stay quiet while everything they watch does not.
 
-Outside work I carry the same convictions into an engineering team of one: one engineer, a fleet of AI coding agents, and a spec-driven method where every feature starts as a written spec and nothing merges until it passes the same gate the pipeline runs. Caskey Coding carries the case studies, a lesson series that teaches the setup one file at a time, architecture guides that show how the repo stays organized, and backtests that report what did not work. The builds include Ballast, an open-source RAG system engineered to refuse when it should; SpecSelf, a spec-driven operating system for a life whose agents read but never write; a C++ options engine tuned to 215 million prices a second; and AI finance tools where the model narrates numbers it is never allowed to derive. The selected builds are on the work page (https://ericcaskey.com/work); the full writeups live on Caskey Coding.
+Outside work I carry the same convictions into an engineering team of one: one engineer, a fleet of AI coding agents, and a spec-driven method where every feature starts as a written spec and nothing merges until it passes the same gate the pipeline runs. Caskey Coding carries the case studies, a lesson series that teaches the setup one file at a time, architecture guides that show how the repo stays organized, and backtests that report what did not work. The builds include Ballast, an open-source RAG system engineered to refuse when it should; SpecSelf, a spec-driven operating system for a life whose agents read but never write; a C++ options engine tuned to 215 million prices a second; and AI finance tools where the model narrates numbers it is never allowed to derive. The selected builds are on [the work page](https://ericcaskey.com/work); the full writeups live on Caskey Coding.
 
 Along the way I ran a New Jersey WordPress shop called Caskey Coding from 2015 to 2018 (ten sites for small businesses and community organizations), and served six years as a Military Police Officer in the 50th Brigade of the NJ Army National Guard, including a 2012 Superstorm Sandy activation where I safeguarded the distribution of 241,000 gallons of FEMA fuel for nearly a month.
 
@@ -83,20 +83,20 @@ Build the systems other engineers depend on. Write honestly about how it goes.
 
 On writing
 
-I publish long-form essays on workflow orchestration, safety-critical platforms, and spec-driven development at Caskey Coding (https://caskeycoding.com) (caskeycoding.com), including An Engineering Team of One, a lesson series on running a software team of one engineer and a fleet of AI agents. My open-source projects are personal work, separate from my role at Amazon. This site covers my career; that one covers the method and the evidence behind it.
+I publish long-form essays on workflow orchestration, safety-critical platforms, and spec-driven development at [Caskey Coding](https://caskeycoding.com) (caskeycoding.com), including An Engineering Team of One, a lesson series on running a software team of one engineer and a fleet of AI agents. My open-source projects are personal work, separate from my role at Amazon. This site covers my career; that one covers the method and the evidence behind it.
 
-I write up what I build at caskeycoding.com (https://caskeycoding.com): case studies with the design decisions and the limits, a lesson series on running an engineering team of one, and a lab of working experiments.
+I write up what I build at [caskeycoding.com](https://caskeycoding.com): case studies with the design decisions and the limits, a lesson series on running an engineering team of one, and a lab of working experiments.
 
-# Work (https://ericcaskey.com/work)
+## [Work](https://ericcaskey.com/work)
 
 Experience · 5 roles · 2009 → present
 
 Work
 
-My career in platforms and infrastructure, followed by what I build on my own time. The architectural decisions are in the Caskey Coding case studies (https://caskeycoding.com/case-studies).
+My career in platforms and infrastructure, followed by what I build on my own time. The architectural decisions are in the [Caskey Coding case studies](https://caskeycoding.com/case-studies).
 
-Experience ↓ (https://ericcaskey.com/work#experience)
-Selected builds ↓ (https://ericcaskey.com/work#projects)
+[Experience ↓](https://ericcaskey.com/work#experience)
+[Selected builds ↓](https://ericcaskey.com/work#projects)
 
 Career
 
@@ -107,7 +107,7 @@ Joined in June 2022 to build the monitoring lifecycle platform. Senior Software 
 guardrails: 500,000 cumulative safety checks
 monitoring: 3 million monitors
 monitoring coverage: 2,750+ application stages
-Case study on Caskey Coding → (https://caskeycoding.com/case-studies/workflow-orchestration)
+[Case study on Caskey Coding →](https://caskeycoding.com/case-studies/workflow-orchestration)
 
 Prudential Financial, Remote Access Analyst → Senior Remote Access SRE → Cloud Engineer, SRE, Apr 2013 – Jun 2022: Built the MFA self-service portal, automated administrative work, and kept the VPN running through the early months of COVID.
 Cloud Engineer in Site Reliability Engineering from July 2021 to June 2022, following the remote access roles.
@@ -115,7 +115,7 @@ MFA self-service: over 18,000 uses
 portal languages: six languages
 automation: 200,000+ administrative actions
 VPN continuity: 60,000 corporate users
-Case study on Caskey Coding → (https://caskeycoding.com/case-studies/mfa-at-scale)
+[Case study on Caskey Coding →](https://caskeycoding.com/case-studies/mfa-at-scale)
 
 Workforce Opportunity Services, Consultant, 2011 – 2013: Launched my technology career as a WOS consultant, rapidly learning enterprise IT environments and contributing to Prudential's remote access platform operations.
 
@@ -127,64 +127,40 @@ Personal projects
 
 Selected builds
 
-A selection of what I build on my own time, on the same stack I use at work. Most link to the live tool, the writeup, or the playground on Caskey Coding. The finance work is engineering, not investment advice. I write up what I build at caskeycoding.com (https://caskeycoding.com): case studies with the design decisions and the limits, a lesson series on running an engineering team of one, and a lab of working experiments. The open-source projects are personal work, separate from my role at Amazon. The Amazon and Prudential entries above describe my work in those organizations and imply no employer endorsement.
+A selection of what I build on my own time, on the same stack I use at work. Most link to the live tool, the writeup, or the playground on Caskey Coding. The finance work is engineering, not investment advice. I write up what I build at [caskeycoding.com](https://caskeycoding.com): case studies with the design decisions and the limits, a lesson series on running an engineering team of one, and a lab of working experiments. The open-source projects are personal work, separate from my role at Amazon. The Amazon and Prudential entries above describe my work in those organizations and imply no employer endorsement.
 
-Method · Spec-driven engineering platform: One engineer, a fleet of AI coding agents, a work queue, and an attested merge gate, written up as a case study and taught as a lesson series. (https://caskeycoding.com/case-studies/sdd-platform)
-Tool · Marathon Coach: Grounded AI marathon training plans with Garmin integration. (https://caskeycoding.com/lab/marathon-coach)
-Tool · Finance Reviewer: Deterministic factor scores narrated through six investor perspectives. (https://caskeycoding.com/lab/investment-committee)
-Open source · Ballast (status: shipped): An open-source RAG system with a guardrails gateway, engineered to refuse when it should.
-Read the Ballast case study → (https://caskeycoding.com/case-studies/ballast)
-Inspect the source → (https://github.com/CaskeyCoding/ballast)
-Open source · Loop Harness (status: shipped): A versioned backlog schema and loop protocol for agent work. The agent takes one item per iteration, verifies before merge, and never starts an item marked for a human.
-Inspect Loop Harness on GitHub → (https://github.com/CaskeyCoding/loop-harness)
-Open source · SpecSelf (status: active, 2026 – Present): An operating system for a life, run like a spec-driven codebase: principles, goals, and decisions as versioned spec files, with AI agents that read but never write.
-Explore SpecSelf → (https://specself.ai)
-Inspect SpecSelf Starter → (https://github.com/CaskeyCoding/specself-starter)
-Engine · C++ pricing engine: A Black-Scholes options engine tuned from 15 to 215 million prices a second on AVX2 SIMD. (https://caskeycoding.com/blog/pricing-215-million-options-a-second)
-Playground · Market visualizations: Real-data 3D views of market structure, volatility surfaces, and factor behavior. (https://caskeycoding.com/lab)
-Platform · Finance research platform: The decision engine, backtester, and methodology behind the Reviewer, documented in the open. (https://caskeycoding.com/finance/methodology)
+- Method · [Spec-driven engineering platform](https://caskeycoding.com/case-studies/sdd-platform): One engineer, a fleet of AI coding agents, a work queue, and an attested merge gate, written up as a case study and taught as a lesson series.
+- Tool · [Marathon Coach](https://caskeycoding.com/lab/marathon-coach): Grounded AI marathon training plans with Garmin integration.
+- Tool · [Finance Reviewer](https://caskeycoding.com/lab/investment-committee): Deterministic factor scores narrated through six investor perspectives.
+- Open source · Ballast (status: shipped): An open-source RAG system with a guardrails gateway, engineered to refuse when it should. [Read the Ballast case study →](https://caskeycoding.com/case-studies/ballast) · [Inspect the source →](https://github.com/CaskeyCoding/ballast)
+- Open source · Loop Harness (status: shipped): A versioned backlog schema and loop protocol for agent work. The agent takes one item per iteration, verifies before merge, and never starts an item marked for a human. [Inspect Loop Harness on GitHub →](https://github.com/CaskeyCoding/loop-harness)
+- Open source · SpecSelf (status: active, 2026 – Present): An operating system for a life, run like a spec-driven codebase: principles, goals, and decisions as versioned spec files, with AI agents that read but never write. [Explore SpecSelf →](https://specself.ai) · [Inspect SpecSelf Starter →](https://github.com/CaskeyCoding/specself-starter)
+- Engine · [C++ pricing engine](https://caskeycoding.com/blog/pricing-215-million-options-a-second): A Black-Scholes options engine tuned from 15 to 215 million prices a second on AVX2 SIMD.
+- Playground · [Market visualizations](https://caskeycoding.com/lab): Real-data 3D views of market structure, volatility surfaces, and factor behavior.
+- Platform · [Finance research platform](https://caskeycoding.com/finance/methodology): The decision engine, backtester, and methodology behind the Reviewer, documented in the open.
 
-Read the architectural decisions and tradeoffs in my public case studies (https://caskeycoding.com/case-studies).
+Read the architectural decisions and tradeoffs in my [public case studies](https://caskeycoding.com/case-studies).
 
-# Writing (https://ericcaskey.com/writing)
+## [Writing](https://ericcaskey.com/writing)
 
 Essays · 10 selected · caskeycoding.com
 
 Selected writing
 
-I write about low-latency C++, spec-driven development, distributed-system safety, and AI reliability, alongside personal essays about running and family. The full archive is on Caskey Coding (https://caskeycoding.com/blog).
+I write about low-latency C++, spec-driven development, distributed-system safety, and AI reliability, alongside personal essays about running and family. The full archive is on [Caskey Coding](https://caskeycoding.com/blog).
 
-December 16, 2026 · Spec-Driven Folder Structure: Keeping It Trustworthy (https://caskeycoding.com/blog/spec-driven-folder-structure-keeping-it-trustworthy)
-Five months after publishing my folder architecture, I audited what drifted in a 1,300-file spec repo and built the mechanical checks that keep it honest.
+- December 16, 2026 · [Spec-Driven Folder Structure: Keeping It Trustworthy](https://caskeycoding.com/blog/spec-driven-folder-structure-keeping-it-trustworthy): Five months after publishing my folder architecture, I audited what drifted in a 1,300-file spec repo and built the mechanical checks that keep it honest.
+- November 27, 2026 · [One app instead of three: ten days with Orca, the open-source agent workspace](https://caskeycoding.com/blog/orca-agent-workspace-review): Ten days running parallel AI coding agents across isolated git worktrees: what held up, what broke, and which human gates still matter.
+- November 12, 2026 · [Coding agent rules that hold, and the guard that did not](https://caskeycoding.com/blog/the-rules-my-coding-agents-work-under): The standing rules, verification gates, and escalation boundaries every coding agent in my fleet has to follow before touching code.
+- November 2, 2026 · [The Marathon I Wanted My Kids to See](https://caskeycoding.com/blog/the-marathon-i-wanted-my-kids-to-see): A return to running, a New York finish, and the example I wanted to set for my kids.
+- July 31, 2026 · [Spec-Driven Development Folder Structure: Template and Example](https://caskeycoding.com/blog/lesson-1-the-spec-directory): Lesson 1 of An Engineering Team of One: how one written spec directory turns a solo developer and a fleet of coding agents into a repeatable system.
+- July 9, 2026 · [Pricing 215 million options a second with SIMD C++](https://caskeycoding.com/blog/pricing-215-million-options-a-second): A clean C++ options pricer, tuned from 15 to 215 million prices a second. Most of my speedup assumptions died one measurement at a time.
+- June 27, 2026 · [Ballast: An LLM App Whose Best Feature Is Saying 'I Don't Know'](https://caskeycoding.com/blog/ballast-an-llm-that-says-i-dont-know): A RAG system whose most important feature is refusing to answer. How trust got built into the architecture instead of the prompt.
+- May 19, 2026 · [Building a Personal Finance Reviewer: What Survived the Rewrite](https://caskeycoding.com/blog/building-an-ai-finance-app): An honest account of what worked, what did not, and why the hard part is rarely the AI.
+- April 10, 2026 · [Designing Safety Guardrails for Distributed Workflow Orchestration](https://caskeycoding.com/blog/designing-safety-guardrails-for-distributed-workflow-orchestration): What I've learned building validation engines for infrastructure where an incorrect “yes” is a production incident.
+- April 9, 2026 · [Spec-Driven Development and the Folder Architecture That Makes It Work](https://caskeycoding.com/blog/spec-driven-development-and-the-folder-architecture-that-makes-it-work): How I structure projects so AI agents and humans can both find their way around. This is the methodology behind everything else.
 
-November 27, 2026 · One app instead of three: ten days with Orca, the open-source agent workspace (https://caskeycoding.com/blog/orca-agent-workspace-review)
-Ten days running parallel AI coding agents across isolated git worktrees: what held up, what broke, and which human gates still matter.
-
-November 12, 2026 · Coding agent rules that hold, and the guard that did not (https://caskeycoding.com/blog/the-rules-my-coding-agents-work-under)
-The standing rules, verification gates, and escalation boundaries every coding agent in my fleet has to follow before touching code.
-
-November 2, 2026 · The Marathon I Wanted My Kids to See (https://caskeycoding.com/blog/the-marathon-i-wanted-my-kids-to-see)
-A return to running, a New York finish, and the example I wanted to set for my kids.
-
-July 31, 2026 · Spec-Driven Development Folder Structure: Template and Example (https://caskeycoding.com/blog/lesson-1-the-spec-directory)
-Lesson 1 of An Engineering Team of One: how one written spec directory turns a solo developer and a fleet of coding agents into a repeatable system.
-
-July 9, 2026 · Pricing 215 million options a second with SIMD C++ (https://caskeycoding.com/blog/pricing-215-million-options-a-second)
-A clean C++ options pricer, tuned from 15 to 215 million prices a second. Most of my speedup assumptions died one measurement at a time.
-
-June 27, 2026 · Ballast: An LLM App Whose Best Feature Is Saying 'I Don't Know' (https://caskeycoding.com/blog/ballast-an-llm-that-says-i-dont-know)
-A RAG system whose most important feature is refusing to answer. How trust got built into the architecture instead of the prompt.
-
-May 19, 2026 · Building a Personal Finance Reviewer: What Survived the Rewrite (https://caskeycoding.com/blog/building-an-ai-finance-app)
-An honest account of what worked, what did not, and why the hard part is rarely the AI.
-
-April 10, 2026 · Designing Safety Guardrails for Distributed Workflow Orchestration (https://caskeycoding.com/blog/designing-safety-guardrails-for-distributed-workflow-orchestration)
-What I've learned building validation engines for infrastructure where an incorrect “yes” is a production incident.
-
-April 9, 2026 · Spec-Driven Development and the Folder Architecture That Makes It Work (https://caskeycoding.com/blog/spec-driven-development-and-the-folder-architecture-that-makes-it-work)
-How I structure projects so AI agents and humans can both find their way around. This is the methodology behind everything else.
-
-# Contact (https://ericcaskey.com/contact)
+## [Contact](https://ericcaskey.com/contact)
 
 Contact · replies < 1 week
 
@@ -199,11 +175,11 @@ Questions about one of the open-source projects, something I wrote, or a speakin
 Direct
 
 Email: e at ericcaskey dot com
-LinkedIn: /in/ericrcaskey (https://www.linkedin.com/in/ericrcaskey)
-GitHub: /CaskeyCoding (https://github.com/CaskeyCoding)
+LinkedIn: [/in/ericrcaskey](https://www.linkedin.com/in/ericrcaskey)
+GitHub: [/CaskeyCoding](https://github.com/CaskeyCoding)
 Claude: /u/ericcaskey (https://claude.ai/u/ericcaskey)
 
-# Privacy (https://ericcaskey.com/privacy)
+## [Privacy](https://ericcaskey.com/privacy)
 
 Privacy
 
@@ -211,11 +187,11 @@ This site collects as little as it can. Here is exactly what happens with your d
 
 Analytics
 
-ericcaskey.com uses Google Analytics 4 to count visits and see which pages get read, so Google processes visit data on the site's behalf. It runs in consent mode: for visitors in the European Economic Area, the site tells Google that analytics storage is denied, which is meant to keep analytics cookies off. The site has no setting to change that default. Google's handling of visit data is described in Google's privacy policy (https://policies.google.com/privacy). If a content blocker stops analytics from loading, the pages still work.
+ericcaskey.com uses Google Analytics 4 to count visits and see which pages get read, so Google processes visit data on the site's behalf. It runs in consent mode: for visitors in the European Economic Area, the site tells Google that analytics storage is denied, which is meant to keep analytics cookies off. The site has no setting to change that default. Google's handling of visit data is described in [Google's privacy policy](https://policies.google.com/privacy). If a content blocker stops analytics from loading, the pages still work.
 
 Contact form
 
-When you submit the contact form (https://ericcaskey.com/contact), your name, email address, and message are sent to Eric as one email through Amazon Simple Email Service. Nothing is written to a database. Your email address is set as the reply-to so Eric can answer you directly. If the send fails, the error, not your message, may appear in server logs, which AWS keeps for a limited time.
+When you submit the [contact form](https://ericcaskey.com/contact), your name, email address, and message are sent to Eric as one email through Amazon Simple Email Service. Nothing is written to a database. Your email address is set as the reply-to so Eric can answer you directly. If the send fails, the error, not your message, may appear in server logs, which AWS keeps for a limited time.
 
 Preferences
 
@@ -227,12 +203,12 @@ No accounts, no advertising, and no third-party embeds. Data is not sold or used
 
 Questions
 
-Questions about this policy go through the contact page (https://ericcaskey.com/contact).
+Questions about this policy go through the [contact page](https://ericcaskey.com/contact).
 
-# Public MCP (https://caskeycoding.com/mcp)
+## [Public MCP](https://caskeycoding.com/mcp)
 
 AI agents can connect directly to the live read-only Public MCP server hosted for Eric Caskey's published writing and case studies on Caskey Coding.
 
-Endpoint: https://mcp.caskeycoding.com/mcp (Streamable HTTP, JSON-RPC 2.0, v1.3.0, no account or API key required)
-Documentation: https://caskeycoding.com/mcp
-Tools: 12 live read-only tools covering search and retrieval across published writing and case studies on caskeycoding.com, plus deterministic textbook math tools.
+- [Public MCP Endpoint](https://mcp.caskeycoding.com/mcp): Streamable HTTP, JSON-RPC 2.0, v1.3.0, no account or API key required
+- [Public MCP Documentation](https://caskeycoding.com/mcp)
+- Tools: 12 live read-only tools covering search and retrieval across published writing and case studies on caskeycoding.com, plus deterministic textbook math tools.
