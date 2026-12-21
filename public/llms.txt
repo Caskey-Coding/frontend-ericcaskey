@@ -33,4 +33,5 @@ Independent builds include a spec-driven engineering platform, one engineer and 
 - Contact form: https://ericcaskey.com/contact (replies within a week)
 - Privacy: https://ericcaskey.com/privacy
 - Caskey Coding: https://caskeycoding.com
+- Claude: https://claude.ai/u/ericcaskey
 - Full text: https://ericcaskey.com/llms-full.txt

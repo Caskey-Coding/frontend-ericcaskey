@@ -4,6 +4,7 @@ export const PERSON_SAME_AS = [
   'https://specself.ai',
   'https://www.linkedin.com/in/ericrcaskey',
   'https://github.com/CaskeyCoding',
+  'https://claude.ai/u/ericcaskey',
 ];
 
 const person = {
