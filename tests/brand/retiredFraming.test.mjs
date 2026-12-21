@@ -313,6 +313,23 @@ test('llms.txt and llms-full.txt include the public Claude profile link', () => 
   );
 });
 
+const PUBLIC_MCP_ENDPOINT_URL = 'https://mcp.caskeycoding.com/mcp';
+const PUBLIC_MCP_DOCS_URL = 'https://caskeycoding.com/mcp';
+
+test('llms.txt and llms-full.txt include the live Public MCP server and docs URLs', () => {
+  for (const file of ['public/llms.txt', 'public/llms-full.txt']) {
+    const content = readFileSync(join(root, file), 'utf8');
+    assert.ok(
+      content.includes(PUBLIC_MCP_ENDPOINT_URL),
+      `${file} is missing ${PUBLIC_MCP_ENDPOINT_URL}`,
+    );
+    assert.ok(
+      content.includes(PUBLIC_MCP_DOCS_URL),
+      `${file} is missing ${PUBLIC_MCP_DOCS_URL}`,
+    );
+  }
+});
+
 test('/contact includes the Claude handle row while other pages and footer stay uncluttered', () => {
   const contact = readFileSync(join(root, 'src/app/contact/page.tsx'), 'utf8');
   for (const snippet of [
