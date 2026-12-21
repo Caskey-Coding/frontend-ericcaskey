@@ -140,7 +140,7 @@ export default function Writing() {
           alt="Editorial technical plate showing layered archival specification sheets, subtle elevation contours, and emerald structural lines"
           width={1344}
           height={756}
-          loading="eager"
+          loading="lazy"
           decoding="async"
           className="block w-full h-auto aspect-[16/9] object-cover"
         />
