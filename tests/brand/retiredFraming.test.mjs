@@ -282,3 +282,65 @@ test('the pattern catches each retired term, including across a line break', () 
     assert.equal(matchesIn(allowed).length, 0, allowed);
   }
 });
+
+const CLAUDE_PROFILE_URL = 'https://claude.ai/u/ericcaskey';
+const EXPECTED_PERSON_SAME_AS = [
+  'https://caskeycoding.com',
+  'https://specself.ai',
+  'https://www.linkedin.com/in/ericrcaskey',
+  'https://github.com/CaskeyCoding',
+  CLAUDE_PROFILE_URL,
+];
+
+test('Person.sameAs includes canonical entity profiles including Claude in order', () => {
+  const source = readFileSync(join(root, 'src/app/components/PersonJsonLd.tsx'), 'utf8');
+  const block = source.match(/export const PERSON_SAME_AS\s*=\s*\[([\s\S]*?)\];/);
+  assert.ok(block, 'PERSON_SAME_AS array not found in PersonJsonLd.tsx');
+  const urls = [...block[1].matchAll(/'([^']+)'/g)].map(match => match[1]);
+  assert.deepEqual(urls, EXPECTED_PERSON_SAME_AS);
+});
+
+test('llms.txt and llms-full.txt include the public Claude profile link', () => {
+  const llms = readFileSync(join(root, 'public/llms.txt'), 'utf8');
+  assert.ok(
+    llms.includes(`- Claude: ${CLAUDE_PROFILE_URL}`),
+    'public/llms.txt is missing "- Claude: https://claude.ai/u/ericcaskey"',
+  );
+  const llmsFull = readFileSync(join(root, 'public/llms-full.txt'), 'utf8');
+  assert.ok(
+    llmsFull.includes(`Claude: /u/ericcaskey (${CLAUDE_PROFILE_URL})`),
+    'public/llms-full.txt is missing the Contact Direct Claude entry',
+  );
+});
+
+test('/contact includes the Claude handle row while other pages and footer stay uncluttered', () => {
+  const contact = readFileSync(join(root, 'src/app/contact/page.tsx'), 'utf8');
+  for (const snippet of [
+    `href="${CLAUDE_PROFILE_URL}"`,
+    '<span className="k">Claude</span>',
+    '<span className="t">/u/ericcaskey →</span>',
+  ]) {
+    assert.ok(contact.includes(snippet), `src/app/contact/page.tsx is missing ${snippet}`);
+  }
+  const claudeAnchor = contact.match(
+    /<a\s+[^>]*href="https:\/\/claude\.ai\/u\/ericcaskey"[^>]*>[\s\S]*?<\/a>/,
+  );
+  assert.ok(claudeAnchor, 'Claude anchor block not found in src/app/contact/page.tsx');
+  assert.match(claudeAnchor[0], /className="sr-tile link-plain"/);
+  assert.match(claudeAnchor[0], /rel="me noopener"/);
+  assert.match(claudeAnchor[0], /target="_blank"/);
+
+  for (const uncluttered of [
+    'src/app/page.tsx',
+    'src/app/about/page.tsx',
+    'src/app/work/page.tsx',
+    'src/app/writing/page.tsx',
+    'src/app/components/Footer.tsx',
+  ]) {
+    const content = readFileSync(join(root, uncluttered), 'utf8');
+    assert.ok(
+      !content.includes('claude.ai/u/ericcaskey'),
+      `${uncluttered} should not link to claude.ai/u/ericcaskey`,
+    );
+  }
+});

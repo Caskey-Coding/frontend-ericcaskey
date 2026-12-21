@@ -71,7 +71,7 @@ export default function Contact() {
 
       <section className="flex flex-col gap-4 mt-2 pt-8 border-t border-border">
         <h2 className="text-xl font-semibold">Direct</h2>
-        <div className="sr-tiles sr-tiles--3">
+        <div className="sr-tiles">
           <div className="sr-tile">
             <span className="k">Email</span>
             <span className="t">e at ericcaskey dot com</span>
@@ -93,6 +93,15 @@ export default function Contact() {
           >
             <span className="k">GitHub</span>
             <span className="t">/CaskeyCoding →</span>
+          </a>
+          <a
+            className="sr-tile link-plain"
+            href="https://claude.ai/u/ericcaskey"
+            rel="me noopener"
+            target="_blank"
+          >
+            <span className="k">Claude</span>
+            <span className="t">/u/ericcaskey →</span>
           </a>
         </div>
       </section>

@@ -1,4 +1,4 @@
-# Eric Caskey, full text (manually updated 2026-12-19 to match the page sources)
+# Eric Caskey, full text (manually updated 2026-12-20 to match the page sources)
 
 # Home (https://ericcaskey.com/)
 
@@ -201,6 +201,7 @@ Direct
 Email: e at ericcaskey dot com
 LinkedIn: /in/ericrcaskey (https://www.linkedin.com/in/ericrcaskey)
 GitHub: /CaskeyCoding (https://github.com/CaskeyCoding)
+Claude: /u/ericcaskey (https://claude.ai/u/ericcaskey)
 
 # Privacy (https://ericcaskey.com/privacy)
 

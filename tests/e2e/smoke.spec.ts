@@ -38,15 +38,54 @@ test('theme toggle persists across reload', async ({ page }) => {
   }
 });
 
-test('Person JSON-LD sameAs has correct LinkedIn + GitHub URLs', async ({ page }) => {
+test('Person JSON-LD sameAs has canonical entity URLs including Claude', async ({ page }) => {
   await page.goto('/');
-  const jsonLd = await page.locator('script[type="application/ld+json"]').first().textContent();
-  expect(jsonLd, 'Person JSON-LD not found').not.toBeNull();
-  expect(jsonLd!).toMatch(/linkedin\.com\/in\/ericrcaskey/);
-  expect(jsonLd!).toMatch(/github\.com\/CaskeyCoding/);
-  expect(jsonLd!).toMatch(/caskeycoding\.com/);
-  expect(jsonLd!).toMatch(/specself\.ai/);
-  expect(jsonLd!).toMatch(/wikidata\.org\/wiki\/Q3884/);
+  const schemas = await page
+    .locator('script[type="application/ld+json"]')
+    .evaluateAll((nodes) => nodes.map((node) => JSON.parse(node.textContent ?? '{}')));
+  const person = schemas.find(
+    (schema) => schema['@type'] === 'Person' && schema['@id'] === 'https://ericcaskey.com/#person',
+  );
+  expect(person, 'Canonical Person JSON-LD not found').toBeTruthy();
+  expect(person.sameAs).toEqual([
+    'https://caskeycoding.com',
+    'https://specself.ai',
+    'https://www.linkedin.com/in/ericrcaskey',
+    'https://github.com/CaskeyCoding',
+    'https://claude.ai/u/ericcaskey',
+  ]);
+  expect(person.worksFor?.sameAs).toBe('https://www.wikidata.org/wiki/Q3884');
+});
+
+test('/llms.txt and /llms-full.txt expose the public Claude profile URL', async ({ request }) => {
+  const llmsRes = await request.get('/llms.txt');
+  expect(llmsRes.status()).toBe(200);
+  expect(await llmsRes.text()).toContain('- Claude: https://claude.ai/u/ericcaskey');
+
+  const llmsFullRes = await request.get('/llms-full.txt');
+  expect(llmsFullRes.status()).toBe(200);
+  expect(await llmsFullRes.text()).toContain(
+    'Claude: /u/ericcaskey (https://claude.ai/u/ericcaskey)',
+  );
+});
+
+test('/contact renders LinkedIn, GitHub, and Claude direct links while footer stays uncluttered', async ({
+  page,
+}) => {
+  await page.goto('/contact');
+  for (const [label, handle, href] of [
+    ['LinkedIn', '/in/ericrcaskey →', 'https://www.linkedin.com/in/ericrcaskey'],
+    ['GitHub', '/CaskeyCoding →', 'https://github.com/CaskeyCoding'],
+    ['Claude', '/u/ericcaskey →', 'https://claude.ai/u/ericcaskey'],
+  ] as const) {
+    const link = page.locator(`main a.sr-tile.link-plain[href="${href}"]`);
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute('rel', 'me noopener');
+    await expect(link).toHaveAttribute('target', '_blank');
+    await expect(link.locator('.k')).toHaveText(label);
+    await expect(link.locator('.t')).toHaveText(handle);
+  }
+  await expect(page.locator('footer a[href*="claude.ai"]')).toHaveCount(0);
 });
 
 test('cross-site links to caskeycoding.com use the theme handoff', async ({ page }) => {
