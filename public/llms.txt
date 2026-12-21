@@ -34,4 +34,11 @@ Independent builds include a spec-driven engineering platform, one engineer and 
 - Privacy: https://ericcaskey.com/privacy
 - Caskey Coding: https://caskeycoding.com
 - Claude: https://claude.ai/u/ericcaskey
+- Public MCP guide: https://caskeycoding.com/mcp
 - Full text: https://ericcaskey.com/llms-full.txt
+
+## Public MCP
+
+- Endpoint: https://mcp.caskeycoding.com/mcp (Streamable HTTP, JSON-RPC 2.0, v1.3.0, anonymous read-only)
+- Documentation: https://caskeycoding.com/mcp
+- Capabilities: 12 live read-only tools for searching and retrieving Eric Caskey's published writing and case studies on caskeycoding.com, plus deterministic textbook math tools. No account or API key required.

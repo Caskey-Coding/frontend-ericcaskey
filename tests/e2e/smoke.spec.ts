@@ -69,6 +69,18 @@ test('/llms.txt and /llms-full.txt expose the public Claude profile URL', async 
   );
 });
 
+test('/llms.txt and /llms-full.txt expose the live Public MCP server and docs URLs', async ({
+  request,
+}) => {
+  for (const path of ['/llms.txt', '/llms-full.txt']) {
+    const res = await request.get(path);
+    expect(res.status()).toBe(200);
+    const body = await res.text();
+    expect(body).toContain('https://mcp.caskeycoding.com/mcp');
+    expect(body).toContain('https://caskeycoding.com/mcp');
+  }
+});
+
 test('/contact renders LinkedIn, GitHub, and Claude direct links while footer stays uncluttered', async ({
   page,
 }) => {
