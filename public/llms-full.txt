@@ -211,4 +211,4 @@ AI agents can connect directly to the live Public MCP server hosted for Eric Cas
 
 - [Public MCP Endpoint](https://mcp.caskeycoding.com/mcp): Streamable HTTP, JSON-RPC 2.0, no account or API key required
 - [Public MCP Documentation](https://caskeycoding.com/mcp): current version and tool reference
-- Tools: read-only search and retrieval across published writing and case studies on caskeycoding.com, deterministic textbook math tools, and contact tools. The one write action forwards a contact message only after the user confirms it.
+- Tools: read-only search and retrieval across published writing and case studies on caskeycoding.com, deterministic textbook math tools, and contact tools. One write tool, send_contact_message, forwards a message to Eric; its description asks the calling agent to confirm the details with the user before calling it.

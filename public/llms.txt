@@ -51,4 +51,4 @@ Independent builds include a [spec-driven engineering platform](https://caskeyco
 
 - [Public MCP Endpoint](https://mcp.caskeycoding.com/mcp): Streamable HTTP, JSON-RPC 2.0, no account or API key required
 - [Public MCP Documentation](https://caskeycoding.com/mcp): Guide, current version and tool reference
-- Capabilities: read-only tools for searching and retrieving Eric Caskey's published writing and case studies on caskeycoding.com, deterministic textbook math tools, and contact tools. The one write action forwards a contact message only after the user confirms it.
+- Capabilities: read-only tools for searching and retrieving Eric Caskey's published writing and case studies on caskeycoding.com, deterministic textbook math tools, and contact tools. One write tool, send_contact_message, forwards a message to Eric; its description asks the calling agent to confirm the details with the user before calling it.
