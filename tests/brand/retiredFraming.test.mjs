@@ -330,6 +330,25 @@ test('llms.txt and llms-full.txt include the live Public MCP server and docs URL
   }
 });
 
+// The Public MCP server ships on its own cadence (v1.4.1 with 14 tools on
+// 2026-12-22, including the send_contact_message write tool). A version, a tool
+// count, or a blanket "read-only" claim pinned here goes stale on the next MCP
+// release, so the llms files describe the server and defer details to the docs.
+test('llms Public MCP section pins no server version, tool count, or blanket read-only claim', () => {
+  for (const file of ['public/llms.txt', 'public/llms-full.txt']) {
+    const content = readFileSync(join(root, file), 'utf8');
+    const section = content.slice(content.indexOf('Public MCP'));
+    assert.doesNotMatch(section, /\bv\d+\.\d+\.\d+\b/, `${file} pins a Public MCP version`);
+    assert.doesNotMatch(section, /\b\d+\s+(live\s+)?(read-only\s+)?tools\b/i, `${file} pins a Public MCP tool count`);
+    assert.doesNotMatch(
+      section,
+      /anonymous read-only|live read-only Public MCP server|live read-only tools/i,
+      `${file} calls the Public MCP server read-only, but send_contact_message writes`,
+    );
+    assert.match(section, /contact/i, `${file} should mention the confirmed contact tool`);
+  }
+});
+
 test('llms.txt starts with # Eric Caskey and contains standard Markdown links', () => {
   const llms = readFileSync(join(root, 'public/llms.txt'), 'utf8');
   assert.match(llms, /^# Eric Caskey\r?\n/, 'public/llms.txt must start with "# Eric Caskey"');
