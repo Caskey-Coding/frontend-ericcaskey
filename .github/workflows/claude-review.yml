@@ -6,6 +6,11 @@ on:
   issue_comment:
     types: [created]
   workflow_dispatch:
+    inputs:
+      pr_number:
+        description: 'Pull request number to review'
+        required: true
+        type: number
 
 permissions:
   contents: read
@@ -19,15 +24,26 @@ jobs:
     # See AGENTS.md.
     if: |
       vars.CI_PAUSED != 'true' && (
-        (github.event_name == 'pull_request' && github.event.pull_request.user.login != 'dependabot[bot]') ||
+        github.event_name == 'workflow_dispatch' ||
         (github.event_name == 'issue_comment' && github.event.issue.pull_request != null && contains(github.event.comment.body, '@claude'))
       )
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      # Every run checks out the default branch, so the Claude config the CLI
+      # reads at startup is trusted. claude-code-action v1 restores config from
+      # base only for PR entity events, not on workflow_dispatch, so a manual
+      # run must never check out the PR tree. Its head is fetched as a ref only.
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+          persist-credentials: false
+
+      - name: Fetch PR head as a ref (no checkout)
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          PR: ${{ inputs.pr_number }}
+        run: git fetch --no-tags origin "refs/pull/${PR}/head:refs/remotes/pr/head"
 
       - name: Run Claude Code review
         uses: anthropics/claude-code-action@v1
@@ -37,7 +53,8 @@ jobs:
             --allowedTools Bash(git diff:*),Bash(git log:*),Bash(ls:*),Bash(grep:*),Bash(rg:*),Read,Glob
           prompt: |
             REPO: ${{ github.repository }}
-            PR NUMBER: ${{ github.event.pull_request.number || github.event.issue.number }}
+            PR NUMBER: ${{ inputs.pr_number || github.event.issue.number }}
+            ${{ github.event_name == 'workflow_dispatch' && 'PR DIFF: the working tree is main; review the PR with git diff origin/main...pr/head and git log origin/main..pr/head.' || '' }}
 
             You are reviewing a PR in caskey-coding/frontend-ericcaskey —
             the ericcaskey.com personal-authority site. Next.js 15 static
