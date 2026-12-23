@@ -49,6 +49,6 @@ Independent builds include a [spec-driven engineering platform](https://caskeyco
 
 ## Public MCP
 
-- [Public MCP Endpoint](https://mcp.caskeycoding.com/mcp): Streamable HTTP, JSON-RPC 2.0, v1.3.0, anonymous read-only
-- [Public MCP Documentation](https://caskeycoding.com/mcp): Guide and tool reference
-- Capabilities: 12 live read-only tools for searching and retrieving Eric Caskey's published writing and case studies on caskeycoding.com, plus deterministic textbook math tools. No account or API key required.
+- [Public MCP Endpoint](https://mcp.caskeycoding.com/mcp): Streamable HTTP, JSON-RPC 2.0, no account or API key required
+- [Public MCP Documentation](https://caskeycoding.com/mcp): Guide, current version and tool reference
+- Capabilities: read-only tools for searching and retrieving Eric Caskey's published writing and case studies on caskeycoding.com, deterministic textbook math tools, and contact tools. One write tool, send_contact_message, forwards a message to Eric; its description asks the calling agent to confirm the details with the user before calling it.
