@@ -49,9 +49,32 @@ test('the job if accepts no event that is not a trigger', () => {
   }
 });
 
-test('manual dispatch takes a PR number and passes it to the prompt and checkout', () => {
+// claude-code-action v1 restores Claude config from base only for PR entity
+// events, never on workflow_dispatch, so a manual run that checked out the PR
+// tree would load hooks and MCP servers the PR planted. The PR head may only be
+// fetched as a ref and diffed; the working tree stays on the default branch.
+function steps(text) {
+  const m = text.match(/\n {4}steps:\n((?:(?: {6}.*)?\n)+)/);
+  assert.ok(m, 'claude-review job has no steps list');
+  return m[1].split(/\n(?= {6}- )/).filter((s) => /^ {6}- /m.test(s));
+}
+
+test('manual dispatch takes a PR number and fetches its head without checking it out', () => {
   if (!triggers(workflow).includes('workflow_dispatch')) return;
   assert.match(workflow, /workflow_dispatch:\n\s+inputs:\n\s+pr_number:/, 'workflow_dispatch needs a pr_number input');
   assert.match(workflow, /PR NUMBER: \$\{\{[^}]*inputs\.pr_number[^}]*\}\}/, 'prompt PR NUMBER ignores inputs.pr_number');
-  assert.match(workflow, /ref: \$\{\{.*refs\/pull\/.*inputs\.pr_number.*\}\}/, 'checkout does not use the dispatched PR head');
+
+  const list = steps(workflow);
+  const checkout = list.findIndex((s) => s.includes('actions/checkout@'));
+  assert.ok(checkout >= 0, 'no actions/checkout step');
+  assert.doesNotMatch(list[checkout], /\n\s+ref:/, 'checkout must not override ref (that checks out the PR tree)');
+  assert.doesNotMatch(workflow, /git (checkout|switch)\b[^\n]*pr\//, 'no step may check out the fetched PR head');
+  assert.match(list[checkout], /\n\s+persist-credentials: false\n/, 'checkout must set persist-credentials: false');
+
+  const fetch = list.findIndex((s) => /git fetch\b[^\n]*refs\/pull\/\$\{PR\}\/head:refs\/remotes\/pr\/head/.test(s));
+  assert.ok(fetch > checkout, 'a step after checkout must fetch refs/pull/${PR}/head into refs/remotes/pr/head');
+  assert.match(list[fetch], /\n\s+if: github\.event_name == 'workflow_dispatch'\n/, 'PR head fetch must be conditioned on workflow_dispatch');
+  assert.match(list[fetch], /\n\s+PR: \$\{\{ inputs\.pr_number \}\}\n/, 'PR number must reach the fetch through env');
+  assert.doesNotMatch(list[fetch], /run:[^\n]*\$\{\{/, 'fetch run line must not interpolate expressions');
+  assert.match(workflow, /git diff origin\/main\.\.\.pr\/head/, 'prompt must point the review at git diff origin/main...pr/head');
 });

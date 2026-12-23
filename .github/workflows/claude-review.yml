@@ -30,11 +30,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      # Every run checks out the default branch, so the Claude config the CLI
+      # reads at startup is trusted. claude-code-action v1 restores config from
+      # base only for PR entity events, not on workflow_dispatch, so a manual
+      # run must never check out the PR tree. Its head is fetched as a ref only.
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-          # Manual dispatch reviews the PR head; comment runs keep the default ref.
-          ref: ${{ github.event_name == 'workflow_dispatch' && format('refs/pull/{0}/head', inputs.pr_number) || '' }}
+          persist-credentials: false
+
+      - name: Fetch PR head as a ref (no checkout)
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          PR: ${{ inputs.pr_number }}
+        run: git fetch --no-tags origin "refs/pull/${PR}/head:refs/remotes/pr/head"
 
       - name: Run Claude Code review
         uses: anthropics/claude-code-action@v1
@@ -45,6 +54,7 @@ jobs:
           prompt: |
             REPO: ${{ github.repository }}
             PR NUMBER: ${{ inputs.pr_number || github.event.issue.number }}
+            ${{ github.event_name == 'workflow_dispatch' && 'PR DIFF: the working tree is main; review the PR with git diff origin/main...pr/head and git log origin/main..pr/head.' || '' }}
 
             You are reviewing a PR in caskey-coding/frontend-ericcaskey —
             the ericcaskey.com personal-authority site. Next.js 15 static
