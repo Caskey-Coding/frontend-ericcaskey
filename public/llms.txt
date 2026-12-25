@@ -47,6 +47,13 @@ Independent builds include a [spec-driven engineering platform](https://caskeyco
 - [Marathon Coach](https://caskeycoding.com/lab/marathon-coach): Grounded AI marathon training plans with Garmin integration
 - [Claude](https://claude.ai/u/ericcaskey): Public Claude profile
 
+## Reference Guides
+
+- [Public MCP Server Operator Guide](https://caskeycoding.com/guides/public-mcp): Clone the Public MCP server, test it offline, self-host it, or extend it
+- [Ballast Grounded RAG & Refusal Guide](https://caskeycoding.com/guides/ballast): Run Ballast locally with no-key tests, grounded answers, guardrails, and dated evaluation evidence
+- [Coding Agent Loop Harness Guide](https://caskeycoding.com/guides/loop-harness): Turn a repository into dependency-ordered agent work with a versioned backlog schema
+- [Building a 100/100 Serverless MCP Server on AWS Lambda](https://caskeycoding.com/blog/serverless-mcp-aws-lambda-100-score): Essay on taking the stateless Python 3.12 server on AWS Lambda from 87/100 to 100/100 on a directory grader
+
 ## Public MCP
 
 - [Public MCP Endpoint](https://mcp.caskeycoding.com/mcp): Streamable HTTP, JSON-RPC 2.0, no account or API key required

@@ -11,6 +11,8 @@
 # build. Each `note` is a double-quoted string. Changing membership or a note
 # is an editorial decision (owner territory).
 essays:
+  - slug: serverless-mcp-aws-lambda-100-score
+    note: "How I took a stateless, 14-tool Python 3.12 MCP server on AWS Lambda from 87/100 to 100/100 on a directory grader: a fast path for ping, and an Ed25519 key in a DNS TXT record to prove ownership."
   - slug: spec-driven-folder-structure-keeping-it-trustworthy
     note: "Five months after publishing my folder architecture, I audited what drifted in a 1,300-file spec repo and built the mechanical checks that keep it honest."
   - slug: orca-agent-workspace-review

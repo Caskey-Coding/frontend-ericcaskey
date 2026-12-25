@@ -88,6 +88,68 @@ function EssayRow({ title, url, publishedDate, editorNote }: Essay) {
   );
 }
 
+// Reference guides and the Public MCP docs on Caskey Coding. Text-only rows in
+// the EssayRow grammar (rail label, title + external glyph, one-line note), so
+// the block adds no image and no preload. It renders as a <nav>, outside the
+// essay <section>, so the shelf's row count stays the essay count.
+type Reference = {
+  kind: string;
+  title: string;
+  url: string;
+  note: string;
+};
+
+const references: Reference[] = [
+  {
+    kind: 'Guide',
+    title: 'Public MCP Server Operator Guide',
+    url: 'https://caskeycoding.com/guides/public-mcp',
+    note: 'Clone the Public MCP server, test it offline, self-host it, or extend it.',
+  },
+  {
+    kind: 'Guide',
+    title: 'Ballast Grounded RAG & Refusal Guide',
+    url: 'https://caskeycoding.com/guides/ballast',
+    note: 'Run Ballast locally: no-key tests, grounded answers, guardrails, and dated evaluation evidence.',
+  },
+  {
+    kind: 'Guide',
+    title: 'Coding Agent Loop Harness Guide',
+    url: 'https://caskeycoding.com/guides/loop-harness',
+    note: 'Turn a repository into dependency-ordered agent work with a versioned backlog schema.',
+  },
+  {
+    kind: 'Server',
+    title: 'Public MCP',
+    url: 'https://caskeycoding.com/mcp',
+    note: 'Connect an AI agent to my published posts, guides, and case studies: setup, examples, and the tool reference.',
+  },
+];
+
+function ReferenceRow({ kind, title, url, note }: Reference) {
+  return (
+    <li>
+      <CrossSiteLink
+        href={url}
+        rel="noopener"
+        className="link-plain block transition-colors hover:[&_strong]:text-[color:var(--color-accent)] hover:[&>div]:border-[color:var(--color-border-strong)]"
+      >
+        <div className="grid md:grid-cols-[150px_1fr] gap-1.5 md:gap-6 py-5 border-b border-border transition-colors">
+          <p className="text-sm text-muted md:pt-1">{kind}</p>
+          <div className="flex flex-col gap-2">
+            <p className="text-lg leading-snug flex items-start gap-1.5">
+              <strong className="font-semibold transition-colors">{title}</strong>
+              <ExternalLinkIcon className="shrink-0 mt-1 text-muted" />
+            </p>
+            <p className="leading-relaxed">{note}</p>
+          </div>
+        </div>
+        <span className="sr-only">(opens Caskey Coding)</span>
+      </CrossSiteLink>
+    </li>
+  );
+}
+
 const webPageJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
@@ -151,6 +213,20 @@ export default function Writing() {
           <EssayRow key={e.url} {...e} />
         ))}
       </section>
+
+      <nav aria-labelledby="reference-heading" className="flex flex-col gap-4">
+        <h2
+          id="reference-heading"
+          className="text-xl font-semibold [letter-spacing:var(--ls-tight)]"
+        >
+          Reference guides &amp; Public MCP
+        </h2>
+        <ul className="flex flex-col border-t border-border list-none p-0 m-0">
+          {references.map((r) => (
+            <ReferenceRow key={r.url} {...r} />
+          ))}
+        </ul>
+      </nav>
 
     </article>
   );

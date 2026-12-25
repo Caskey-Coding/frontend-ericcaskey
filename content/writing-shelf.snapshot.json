@@ -2,6 +2,11 @@
   "_comment": "EC-WRITING-1 committed fallback for scripts/fetch-writing-feed.mjs. Regenerate with: node scripts/fetch-writing-feed.mjs --write-snapshot",
   "posts": [
     {
+      "slug": "serverless-mcp-aws-lambda-100-score",
+      "title": "Building a 100/100 Serverless MCP Server on AWS Lambda",
+      "date": "2026-12-23"
+    },
+    {
       "slug": "spec-driven-folder-structure-keeping-it-trustworthy",
       "title": "Spec-Driven Folder Structure: Keeping It Trustworthy",
       "date": "2026-12-16"

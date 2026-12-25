@@ -1,4 +1,4 @@
-# Eric Caskey, full text (manually updated 2026-12-21 to match the page sources)
+# Eric Caskey, full text (manually updated 2026-12-25 to match the page sources)
 
 ## [Home](https://ericcaskey.com/)
 
@@ -143,12 +143,13 @@ Read the architectural decisions and tradeoffs in my [public case studies](https
 
 ## [Writing](https://ericcaskey.com/writing)
 
-Essays · 10 selected · caskeycoding.com
+Essays · 11 selected · caskeycoding.com
 
 Selected writing
 
 I write about low-latency C++, spec-driven development, distributed-system safety, and AI reliability, alongside personal essays about running and family. The full archive is on [Caskey Coding](https://caskeycoding.com/blog).
 
+- December 23, 2026 · [Building a 100/100 Serverless MCP Server on AWS Lambda](https://caskeycoding.com/blog/serverless-mcp-aws-lambda-100-score): How I took a stateless, 14-tool Python 3.12 MCP server on AWS Lambda from 87/100 to 100/100 on a directory grader: a fast path for ping, and an Ed25519 key in a DNS TXT record to prove ownership.
 - December 16, 2026 · [Spec-Driven Folder Structure: Keeping It Trustworthy](https://caskeycoding.com/blog/spec-driven-folder-structure-keeping-it-trustworthy): Five months after publishing my folder architecture, I audited what drifted in a 1,300-file spec repo and built the mechanical checks that keep it honest.
 - November 27, 2026 · [One app instead of three: ten days with Orca, the open-source agent workspace](https://caskeycoding.com/blog/orca-agent-workspace-review): Ten days running parallel AI coding agents across isolated git worktrees: what held up, what broke, and which human gates still matter.
 - November 12, 2026 · [Coding agent rules that hold, and the guard that did not](https://caskeycoding.com/blog/the-rules-my-coding-agents-work-under): The standing rules, verification gates, and escalation boundaries every coding agent in my fleet has to follow before touching code.
@@ -159,6 +160,13 @@ I write about low-latency C++, spec-driven development, distributed-system safet
 - May 19, 2026 · [Building a Personal Finance Reviewer: What Survived the Rewrite](https://caskeycoding.com/blog/building-an-ai-finance-app): An honest account of what worked, what did not, and why the hard part is rarely the AI.
 - April 10, 2026 · [Designing Safety Guardrails for Distributed Workflow Orchestration](https://caskeycoding.com/blog/designing-safety-guardrails-for-distributed-workflow-orchestration): What I've learned building validation engines for infrastructure where an incorrect “yes” is a production incident.
 - April 9, 2026 · [Spec-Driven Development and the Folder Architecture That Makes It Work](https://caskeycoding.com/blog/spec-driven-development-and-the-folder-architecture-that-makes-it-work): How I structure projects so AI agents and humans can both find their way around. This is the methodology behind everything else.
+
+Reference guides & Public MCP
+
+- Guide · [Public MCP Server Operator Guide](https://caskeycoding.com/guides/public-mcp): Clone the Public MCP server, test it offline, self-host it, or extend it.
+- Guide · [Ballast Grounded RAG & Refusal Guide](https://caskeycoding.com/guides/ballast): Run Ballast locally: no-key tests, grounded answers, guardrails, and dated evaluation evidence.
+- Guide · [Coding Agent Loop Harness Guide](https://caskeycoding.com/guides/loop-harness): Turn a repository into dependency-ordered agent work with a versioned backlog schema.
+- Server · [Public MCP](https://caskeycoding.com/mcp): Connect an AI agent to my published posts, guides, and case studies: setup, examples, and the tool reference.
 
 ## [Contact](https://ericcaskey.com/contact)
 

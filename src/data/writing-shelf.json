@@ -1,6 +1,12 @@
 {
   "essays": [
     {
+      "title": "Building a 100/100 Serverless MCP Server on AWS Lambda",
+      "url": "https://caskeycoding.com/blog/serverless-mcp-aws-lambda-100-score",
+      "publishedDate": "December 23, 2026",
+      "editorNote": "How I took a stateless, 14-tool Python 3.12 MCP server on AWS Lambda from 87/100 to 100/100 on a directory grader: a fast path for ping, and an Ed25519 key in a DNS TXT record to prove ownership."
+    },
+    {
       "title": "Spec-Driven Folder Structure: Keeping It Trustworthy",
       "url": "https://caskeycoding.com/blog/spec-driven-folder-structure-keeping-it-trustworthy",
       "publishedDate": "December 16, 2026",

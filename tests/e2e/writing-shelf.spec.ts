@@ -6,10 +6,11 @@ import { test, expect } from '@playwright/test';
 // the FEED-sourced titles/dates. The whole point of the feature is that the
 // shelf tracks the canonical blog rather than a hardcoded copy that drifts.
 
-// The ten expected titles, as published in the feed (note entry 8: the feed
+// The eleven expected titles, as published in the feed (note entry 9: the feed
 // title "Building a Personal Finance Reviewer..." replaces the previously
 // hardcoded "Building an AI Finance App").
 const EXPECTED_TITLES = [
+  'Building a 100/100 Serverless MCP Server on AWS Lambda',
   'Spec-Driven Folder Structure: Keeping It Trustworthy',
   'One app instead of three: ten days with Orca, the open-source agent workspace',
   'Coding agent rules that hold, and the guard that did not',
@@ -22,20 +23,20 @@ const EXPECTED_TITLES = [
   'Spec-Driven Development and the Folder Architecture That Makes It Work',
 ];
 
-test('/writing renders the ten curated essays with feed-sourced titles', async ({
+test('/writing renders the eleven curated essays with feed-sourced titles', async ({
   page,
 }) => {
   const response = await page.goto('/writing');
   expect(response, 'no response for /writing').not.toBeNull();
   expect(response!.status(), '/writing returned non-200').toBe(200);
 
-  // Exactly ten essay rows (each essay is one h2 heading in the shelf).
+  // Exactly eleven essay rows (each essay is one h2 heading in the shelf).
   const headings = page.locator('article section h2');
-  await expect(headings, 'expected exactly ten essay rows').toHaveCount(10);
+  await expect(headings, 'expected exactly eleven essay rows').toHaveCount(11);
   await expect(headings.first()).toHaveText(
-    'Spec-Driven Folder Structure: Keeping It Trustworthy',
+    'Building a 100/100 Serverless MCP Server on AWS Lambda',
   );
-  await expect(page.locator('article header .coord')).toContainText('10 selected');
+  await expect(page.locator('article header .coord')).toContainText('11 selected');
 
   const newestLink = page.locator('article section a').first();
   // CrossSiteLink adds the active theme after hydration; the destination
@@ -43,11 +44,11 @@ test('/writing renders the ten curated essays with feed-sourced titles', async (
   const newestUrl = new URL((await newestLink.getAttribute('href'))!);
   newestUrl.searchParams.delete('theme');
   expect(newestUrl.href).toBe(
-    'https://caskeycoding.com/blog/spec-driven-folder-structure-keeping-it-trustworthy',
+    'https://caskeycoding.com/blog/serverless-mcp-aws-lambda-100-score',
   );
   await expect(newestLink.locator('p')).toHaveText([
-    'December 16, 2026',
-    'Five months after publishing my folder architecture, I audited what drifted in a 1,300-file spec repo and built the mechanical checks that keep it honest.',
+    'December 23, 2026',
+    'How I took a stateless, 14-tool Python 3.12 MCP server on AWS Lambda from 87/100 to 100/100 on a directory grader: a fast path for ping, and an Ed25519 key in a DNS TXT record to prove ownership.',
     'Caskey Coding',
   ]);
 
@@ -74,7 +75,35 @@ test('/writing renders the ten curated essays with feed-sourced titles', async (
 
   // Every row links to its caskeycoding.com/blog post.
   const postLinks = page.locator('a[href*="caskeycoding.com/blog/"]');
-  expect(await postLinks.count(), 'expected at least ten blog links').toBeGreaterThanOrEqual(10);
+  expect(await postLinks.count(), 'expected at least eleven blog links').toBeGreaterThanOrEqual(11);
+});
+
+test('/writing links the reference guides and the Public MCP docs', async ({
+  page,
+}) => {
+  await page.goto('/writing');
+  const block = page.locator('article nav[aria-labelledby="reference-heading"]');
+  await expect(block.locator('h2')).toHaveText('Reference guides & Public MCP');
+
+  const links = block.locator('a');
+  await expect(links).toHaveCount(4);
+  const hrefs = await links.evaluateAll((els) =>
+    els.map((el) => {
+      // CrossSiteLink adds the active theme after hydration.
+      const url = new URL((el as HTMLAnchorElement).href);
+      url.searchParams.delete('theme');
+      return url.href;
+    }),
+  );
+  expect(hrefs).toEqual([
+    'https://caskeycoding.com/guides/public-mcp',
+    'https://caskeycoding.com/guides/ballast',
+    'https://caskeycoding.com/guides/loop-harness',
+    'https://caskeycoding.com/mcp',
+  ]);
+
+  // Text-only block: no image, and nothing for the page to preload for it.
+  await expect(block.locator('img')).toHaveCount(0);
 });
 
 test('/writing reflects the feed, not the stale hardcoded copy', async ({
