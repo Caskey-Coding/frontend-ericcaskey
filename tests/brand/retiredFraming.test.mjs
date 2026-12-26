@@ -313,21 +313,49 @@ test('llms.txt and llms-full.txt include the public Claude profile link', () => 
   );
 });
 
-const PUBLIC_MCP_ENDPOINT_URL = 'https://mcp.caskeycoding.com/mcp';
-const PUBLIC_MCP_DOCS_URL = 'https://caskeycoding.com/mcp';
+const PUBLIC_MCP_ENDPOINT_URL = new URL('https://mcp.caskeycoding.com/mcp');
+const PUBLIC_MCP_DOCS_URL = new URL('https://caskeycoding.com/mcp');
+
+function extractMarkdownUrls(content) {
+  const urls = [];
+  for (const match of content.matchAll(/\[[^\]]+\]\((https?:\/\/[^)\s]+)\)/g)) {
+    try {
+      urls.push(new URL(match[1]));
+    } catch {
+      // Ignore malformed link targets when collecting valid URLs.
+    }
+  }
+  return urls;
+}
+
+function hasExactUrl(urls, target) {
+  return urls.some(
+    url =>
+      url.origin === target.origin &&
+      url.pathname === target.pathname &&
+      url.search === target.search &&
+      url.hash === target.hash,
+  );
+}
 
 test('llms.txt and llms-full.txt include the live Public MCP server and docs URLs', () => {
   for (const file of ['public/llms.txt', 'public/llms-full.txt']) {
     const content = readFileSync(join(root, file), 'utf8');
+    const urls = extractMarkdownUrls(content);
     assert.ok(
-      content.includes(PUBLIC_MCP_ENDPOINT_URL),
-      `${file} is missing ${PUBLIC_MCP_ENDPOINT_URL}`,
+      hasExactUrl(urls, PUBLIC_MCP_ENDPOINT_URL),
+      `${file} is missing ${PUBLIC_MCP_ENDPOINT_URL.href}`,
     );
     assert.ok(
-      content.includes(PUBLIC_MCP_DOCS_URL),
-      `${file} is missing ${PUBLIC_MCP_DOCS_URL}`,
+      hasExactUrl(urls, PUBLIC_MCP_DOCS_URL),
+      `${file} is missing ${PUBLIC_MCP_DOCS_URL.href}`,
     );
   }
+  const spoofed = extractMarkdownUrls(
+    '[Spoof](https://evil.example/?next=https://mcp.caskeycoding.com/mcp) [Sub](https://caskeycoding.com.evil.example/mcp)',
+  );
+  assert.equal(hasExactUrl(spoofed, PUBLIC_MCP_ENDPOINT_URL), false);
+  assert.equal(hasExactUrl(spoofed, PUBLIC_MCP_DOCS_URL), false);
 });
 
 // The Public MCP server ships on its own cadence (v1.4.1 with 14 tools on
