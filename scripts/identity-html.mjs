@@ -25,17 +25,99 @@ function attributes(tag) {
     .map(match => [match[1].toLowerCase(), decode(match[2] ?? match[3] ?? match[4] ?? '')]));
 }
 
+const RAW_ELEMENTS = ['script', 'style', 'template'];
+
+function isTagBoundary(str, index) {
+  if (index >= str.length) return true;
+  const ch = str[index];
+  return ch === '>' || ch === '/' || ch === ' ' || ch === '\t' || ch === '\n' || ch === '\r' || ch === '\f';
+}
+
+function stripOnce(current) {
+  const lower = current.toLowerCase();
+  const out = [];
+  let pos = 0;
+  while (pos < current.length) {
+    const i = current.indexOf('<', pos);
+    if (i === -1) {
+      out.push(current.slice(pos));
+      break;
+    }
+    if (i > pos) out.push(current.slice(pos, i));
+
+    if (current.startsWith('<!--', i)) {
+      if (current.startsWith('<!-->', i)) {
+        pos = i + 5;
+      } else if (current.startsWith('<!--->', i)) {
+        pos = i + 6;
+      } else {
+        const endDash = current.indexOf('-->', i + 4);
+        const endBang = current.indexOf('--!>', i + 4);
+        if (endDash === -1 && endBang === -1) {
+          pos = current.length;
+        } else if (endBang === -1 || (endDash !== -1 && endDash < endBang)) {
+          pos = endDash + 3;
+        } else {
+          pos = endBang + 4;
+        }
+      }
+      continue;
+    }
+
+    const rawTag = RAW_ELEMENTS.find(
+      name => lower.startsWith(`<${name}`, i) && isTagBoundary(lower, i + 1 + name.length),
+    );
+    if (rawTag) {
+      let openEnd = -1;
+      let quote = '';
+      for (let j = i + 1 + rawTag.length; j < current.length; j++) {
+        const ch = current[j];
+        if (quote) {
+          if (ch === quote) quote = '';
+        } else if (ch === '"' || ch === "'") {
+          quote = ch;
+        } else if (ch === '>') {
+          openEnd = j;
+          break;
+        }
+      }
+      if (openEnd === -1) {
+        pos = current.length;
+        continue;
+      }
+      const closePrefix = `</${rawTag}`;
+      let searchFrom = openEnd + 1;
+      let closePos = -1;
+      while (searchFrom < lower.length) {
+        const candidate = lower.indexOf(closePrefix, searchFrom);
+        if (candidate === -1) break;
+        if (isTagBoundary(lower, candidate + closePrefix.length)) {
+          const closeEnd = current.indexOf('>', candidate + closePrefix.length);
+          closePos = closeEnd === -1 ? current.length : closeEnd + 1;
+          break;
+        }
+        searchFrom = candidate + closePrefix.length;
+      }
+      pos = closePos === -1 ? current.length : closePos;
+      continue;
+    }
+
+    out.push('<');
+    pos = i + 1;
+  }
+  return out.join('');
+}
+
 export function stripCommentsAndRawElements(html) {
   // Fixed-point loop: repeat until stable so nested or overlapping payloads
   // (e.g., <scr<script>ipt> or <!<!-->) cannot leave residual <script or <!--
-  // sequences. Every replacement strictly shortens the string, guaranteeing
-  // termination.
+  // sequences. Every skipped comment or raw element strictly shortens the
+  // string, guaranteeing termination.
   let previous;
   let current = html;
   do {
     previous = current;
-    current = current.replace(/<!--(?:>|->|[\s\S]*?(?:-->|--!>))/g, '');
-    current = current.replace(/<(script|style|template)\b[^>]*>[\s\S]*?<\/\1(?:[\s/][^>]*)?>/gi, '');
+    current = stripOnce(current);
   } while (current !== previous);
   return current;
 }

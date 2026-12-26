@@ -205,6 +205,8 @@ test('identity-html strips nested scripts, nested comments, and malformed script
     '<scr<!-- comment -->ipt><h1>Fake</h1></script>',
     '<script><h1>Fake</h1></script\t\n bar>',
     '<SCRIPT type="text/javascript"><h1>Fake</h1></SCRIPT\t\n bar>',
+    '<script data-expr="1>0"><h1>Fake</h1></script>',
+    '<script src="x"',
     '<style>/* 500,000 */</style\t\n bar>',
     '<template><h1>Fake</h1></template\t\n bar>',
   ]) {
@@ -214,12 +216,19 @@ test('identity-html strips nested scripts, nested comments, and malformed script
     assert.throws(() => assertRouteHeading(`<html><body>${payload}</body></html>`, 'Fake'), /heading/);
   }
 
-  // Nested and HTML5 edge-case comments must not leave residual <!-- markers.
+  // Unclosed script preserves preceding safe markup and strips the unclosed element to EOF.
+  const unclosedScript = stripCommentsAndRawElements('<div>ok</div><script><h1>Fake</h1>');
+  assert.equal(unclosedScript, '<div>ok</div>');
+  assert.doesNotMatch(unclosedScript, /<script/i);
+  assert.doesNotMatch(unclosedScript, /Fake/);
+
+  // Nested, unclosed, and HTML5 edge-case comments must not leave residual <!-- markers.
   for (const payload of [
     '<!<!-- inner -->-- <h1>Fake</h1> -->',
     '<!<!-->-- <h1>Fake</h1> -->',
     '<!<!-->',
     '<!-- <h1>Fake</h1> --!>',
+    '<!-- <h1>Fake</h1>',
   ]) {
     const stripped = stripCommentsAndRawElements(payload);
     assert.ok(!stripped.includes('<!--'), payload);
