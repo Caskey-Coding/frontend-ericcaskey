@@ -5,6 +5,7 @@ import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { deploy, validateExport, verifyLive, resolveAwsLaunch } from '../scripts/deploy.mjs';
+import { assertIdentityContent, assertRouteHeading, stripCommentsAndRawElements } from '../scripts/identity-html.mjs';
 
 const contactApi = 'https://api.example.test';
 const projects = `<section id="selected-projects"><h2>Selected projects</h2><p><strong>Loop Harness</strong> gives a coding agent one backlog item at a time. <a href="https://github.com/CaskeyCoding/loop-harness" rel="noopener">Inspect the protocol</a></p><p><strong>SpecSelf</strong> lets me keep principles in Markdown. <a href="https://specself.ai/start/?theme=dark" rel="noopener">Try the worked example</a></p></section>`;
@@ -195,3 +196,45 @@ for (const fault of ['route', 'contact', 'asset']) {
     await assert.rejects(verifyLive(contactApi, liveFixture(config), { legacyContent: true }));
   });
 }
+
+test('identity-html strips nested scripts, nested comments, and malformed script end tags while preserving valid markup', () => {
+  // Nested and overlapping <script> payloads must not leave residual <script markers.
+  for (const payload of [
+    '<scr<script></script>ipt><h1>Fake</h1></script>',
+    '<scr<script>ipt><h1>Fake</h1></script>',
+    '<scr<!-- comment -->ipt><h1>Fake</h1></script>',
+    '<script><h1>Fake</h1></script\t\n bar>',
+    '<SCRIPT type="text/javascript"><h1>Fake</h1></SCRIPT\t\n bar>',
+    '<style>/* 500,000 */</style\t\n bar>',
+    '<template><h1>Fake</h1></template\t\n bar>',
+  ]) {
+    const stripped = stripCommentsAndRawElements(payload);
+    assert.doesNotMatch(stripped, /<script/i, payload);
+    assert.doesNotMatch(stripped, /Fake/, payload);
+    assert.throws(() => assertRouteHeading(`<html><body>${payload}</body></html>`, 'Fake'), /heading/);
+  }
+
+  // Nested and HTML5 edge-case comments must not leave residual <!-- markers.
+  for (const payload of [
+    '<!<!-- inner -->-- <h1>Fake</h1> -->',
+    '<!<!-->-- <h1>Fake</h1> -->',
+    '<!<!-->',
+    '<!-- <h1>Fake</h1> --!>',
+  ]) {
+    const stripped = stripCommentsAndRawElements(payload);
+    assert.ok(!stripped.includes('<!--'), payload);
+    assert.doesNotMatch(stripped, /Fake/, payload);
+  }
+
+  // Malformed </script\t\n bar> closing tags are still recognized on JSON-LD blocks
+  // and normal valid identity markup passes intact.
+  const malformedJsonLdPerson = person.replace('</script>', '</script\t\n bar>');
+  const validWithNoise = document(
+    `${identity}${projects}${writing}${contact}${malformedJsonLdPerson}` +
+    '<!<!-- inner -->-- 500,000 -->' +
+    '<scr<script></script>ipt>500,000</script\t\n bar>' +
+    `${metrics}`,
+  );
+  assertIdentityContent(validWithNoise);
+  assertRouteHeading(validWithNoise, 'Eric Caskey');
+});

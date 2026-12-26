@@ -25,8 +25,23 @@ function attributes(tag) {
     .map(match => [match[1].toLowerCase(), decode(match[2] ?? match[3] ?? match[4] ?? '')]));
 }
 
+export function stripCommentsAndRawElements(html) {
+  // Fixed-point loop: repeat until stable so nested or overlapping payloads
+  // (e.g., <scr<script>ipt> or <!<!-->) cannot leave residual <script or <!--
+  // sequences. Every replacement strictly shortens the string, guaranteeing
+  // termination.
+  let previous;
+  let current = html;
+  do {
+    previous = current;
+    current = current.replace(/<!--(?:>|->|[\s\S]*?(?:-->|--!>))/g, '');
+    current = current.replace(/<(script|style|template)\b[^>]*>[\s\S]*?<\/\1(?:[\s/][^>]*)?>/gi, '');
+  } while (current !== previous);
+  return current;
+}
+
 function parseBody(html) {
-  const body = html.replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style|template)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '');
+  const body = stripCommentsAndRawElements(html);
   const root = { tag: '', attrs: {}, children: [] };
   const stack = [root];
   for (const token of body.matchAll(/<\/?[a-z][\w:-]*\b(?:[^>"']|"[^"]*"|'[^']*')*>|[^<]+/gi)) {
@@ -83,7 +98,7 @@ export function assertIdentityContent(html) {
     if (text.split(metric).length - 1 > 1) throw Error(`deploy: metric ${metric} must occur at most once in homepage body`);
   }
   if (!elements(hero, node => node.tag === 'img' && node.attrs.src?.startsWith('/eric-caskey-avatar')).length) throw Error('deploy: small identity avatar is missing');
-  const schemas = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)]
+  const schemas = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script(?:[\s/][^>]*)?>/gi)]
     .filter(match => attributes(match[1]).type === 'application/ld+json')
     .flatMap(match => { try { const value = JSON.parse(match[2]); return Array.isArray(value) ? value : value['@graph'] ?? [value]; } catch { return []; } });
   if (!schemas.some(value => value['@type'] === 'Person' && value['@id'] === 'https://ericcaskey.com/#person' && value.image === 'https://ericcaskey.com/eric-caskey-1200.jpg')) throw Error('deploy: full Person image must be preserved');
