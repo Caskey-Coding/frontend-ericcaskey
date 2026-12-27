@@ -9,13 +9,25 @@ import { test, expect, type Page } from '@playwright/test';
 test.use({ reducedMotion: 'reduce' });
 
 const HERO_INTRO =
-  'I build platforms that help engineers make changes to production systems safely and see how their applications are running.';
+  'I architect multi-region control planes and deterministic guardrails for automated infrastructure and AI-assisted delivery: systems behind 500,000 cumulative pre-execution safety checks and 3,000,000 standardized monitors in production at Amazon, paired with open-source evaluation gates and agent verification tools.';
 const HERO_ACTION = 'Explore my platform experiments →';
 
-// Home "Selected projects": project name, then its one link's name and target.
-const HOME_PROJECTS: Array<[string, string, string]> = [
-  ['Loop Harness', 'Inspect the protocol', 'https://github.com/CaskeyCoding/loop-harness'],
-  ['SpecSelf', 'Try the worked example', 'https://specself.ai/start/'],
+// Home "Selected projects": project name, then its action links in order.
+const HOME_PROJECTS: Array<[string, Array<[string, string]>]> = [
+  ['Ballast', [
+    ['Read the Ballast guide', 'https://caskeycoding.com/guides/ballast'],
+  ]],
+  ['Loop Harness', [
+    ['Read the Loop Harness guide', 'https://caskeycoding.com/guides/loop-harness'],
+    ['Inspect the protocol', 'https://github.com/CaskeyCoding/loop-harness'],
+  ]],
+  ['Caskey Coding Public MCP', [
+    ['Explore Public MCP', 'https://caskeycoding.com/mcp'],
+  ]],
+  ['SpecSelf', [
+    ['Explore SpecSelf', 'https://specself.ai'],
+    ['Try the worked example', 'https://specself.ai/start/'],
+  ]],
 ];
 
 // Card name, then each action's accessible name and target, in order.
@@ -27,6 +39,10 @@ const CARD_LINKS: Array<[string, Array<[string, string]>]> = [
   ['Loop Harness', [
     ['Inspect Loop Harness on GitHub →', 'https://github.com/CaskeyCoding/loop-harness'],
   ]],
+  ['Caskey Coding Public MCP', [
+    ['Read the Public MCP docs →', 'https://caskeycoding.com/mcp'],
+    ['Inspect the source →', 'https://github.com/CaskeyCoding/caskeycoding-public-mcp'],
+  ]],
   ['SpecSelf', [
     ['Explore SpecSelf →', 'https://specself.ai'],
     ['Inspect SpecSelf Starter →', 'https://github.com/CaskeyCoding/specself-starter'],
@@ -36,10 +52,14 @@ const CARD_LINKS: Array<[string, Array<[string, string]>]> = [
 // Every external target the /work tiles and the home copy link to.
 const NEW_EXTERNAL_LINKS = [
   'https://caskeycoding.com',
+  'https://caskeycoding.com/guides/ballast',
+  'https://caskeycoding.com/guides/loop-harness',
+  'https://caskeycoding.com/mcp',
   'https://specself.ai/start/',
   'https://caskeycoding.com/case-studies/ballast',
   'https://github.com/CaskeyCoding/ballast',
   'https://github.com/CaskeyCoding/loop-harness',
+  'https://github.com/CaskeyCoding/caskeycoding-public-mcp',
   'https://github.com/CaskeyCoding/specself-starter',
   'https://specself.ai',
 ];
@@ -83,21 +103,23 @@ for (const viewport of [
       await expectNoHorizontalOverflow(page, '/');
     });
 
-    test('home shows Selected projects, Writing and Get in touch in order, with their links and no cards', async ({ page }) => {
+    test('home shows Selected projects, Writing and Get in touch in order, with their links', async ({ page }) => {
       await page.goto('/');
       const headings = page.locator('main h2');
       await expect(headings).toHaveText(['Selected projects', 'Writing', 'Get in touch']);
       const projects = page.locator('main [data-home-project]');
       await expect(projects).toHaveCount(HOME_PROJECTS.length);
-      for (const [index, [name, label, href]] of HOME_PROJECTS.entries()) {
+      for (const [index, [name, links]] of HOME_PROJECTS.entries()) {
         const entry = projects.nth(index);
         await expect(entry).toHaveAttribute('data-home-project', name);
         await expect(entry.locator('strong')).toHaveText(name);
         const anchors = entry.getByRole('link');
-        await expect(anchors).toHaveCount(1);
-        await expect(anchors.first()).toHaveAccessibleName(label);
-        await expect(anchors.first()).toBeVisible();
-        expect(withoutTheme(await anchors.first().getAttribute('href'))).toBe(withoutTheme(href));
+        await expect(anchors).toHaveCount(links.length);
+        for (const [linkIndex, [label, href]] of links.entries()) {
+          await expect(anchors.nth(linkIndex)).toHaveAccessibleName(label);
+          await expect(anchors.nth(linkIndex)).toBeVisible();
+          expect(withoutTheme(await anchors.nth(linkIndex).getAttribute('href'))).toBe(withoutTheme(href));
+        }
       }
       await expect(page.locator('main').getByRole('link', { name: 'Browse selected writing', exact: true })).toHaveAttribute('href', '/writing');
       await expect(page.locator('main').getByRole('link', { name: 'Send me a note', exact: true })).toHaveAttribute('href', '/contact');
@@ -118,8 +140,14 @@ for (const viewport of [
         await expect(tile).toHaveCount(1);
         const anchors = tile.getByRole('link');
         await expect(anchors).toHaveCount(links.length);
-        for (const [index, [label]] of links.entries()) await expect(anchors.nth(index)).toHaveAccessibleName(label);
+        for (const [index, [label, href]] of links.entries()) {
+          await expect(anchors.nth(index)).toHaveAccessibleName(label);
+          expect(withoutTheme(await anchors.nth(index).getAttribute('href'))).toBe(withoutTheme(href));
+        }
       }
+      const mcpStatus = section.locator('.sr-tile[data-project="Caskey Coding Public MCP"] span.project-status');
+      await expect(mcpStatus).toHaveText('status: shipped');
+      await expect(mcpStatus).toHaveAttribute('title', 'Public versioned release');
       await expectNoHorizontalOverflow(page, '/work');
     });
 

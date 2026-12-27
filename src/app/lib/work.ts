@@ -84,8 +84,8 @@ export interface PersonalProject {
   statusMeaning: string;
 }
 
-// Home renders these before the employers; /work renders the same records as
-// tiles. Order: Ballast, Loop Harness, SpecSelf.
+// /work renders these records as tiles in Selected builds.
+// Order: Ballast, Loop Harness, Caskey Coding Public MCP, SpecSelf.
 export const personalProjects: PersonalProject[] = [
   {
     name: 'Ballast',
@@ -107,6 +107,21 @@ export const personalProjects: PersonalProject[] = [
       'A versioned backlog schema and loop protocol for agent work. The agent takes one item per iteration, verifies before merge, and never starts an item marked for a human.',
     href: 'https://github.com/CaskeyCoding/loop-harness',
     cta: 'Inspect Loop Harness on GitHub',
+    status: 'shipped',
+    statusMeaning: 'Public versioned release',
+  },
+  {
+    name: 'Caskey Coding Public MCP',
+    kind: 'Open source',
+    context: 'Personal project · Open source',
+    description:
+      'Stateless 14-tool Streamable-HTTP MCP server on AWS Lambda with Ed25519 DNS TXT ownership proof and a 100/100 directory score.',
+    href: 'https://caskeycoding.com/mcp',
+    cta: 'Read the Public MCP docs',
+    secondary: {
+      cta: 'Inspect the source',
+      href: 'https://github.com/CaskeyCoding/caskeycoding-public-mcp',
+    },
     status: 'shipped',
     statusMeaning: 'Public versioned release',
   },
