@@ -7,12 +7,16 @@ export function Footer() {
 
   return (
     <footer className="border-t border-border mt-12">
-      <div className="mx-auto w-full max-w-3xl px-6 py-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4 text-sm text-muted">
+      <div className="mx-auto w-full max-w-3xl px-6 py-8 flex flex-col md:flex-row md:items-center md:justify-between gap-2 md:gap-4 text-sm text-muted">
         <p>© {year} Eric Caskey</p>
-        <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-6">
-          <p>
-            The engineering side:{' '}
-            <CrossSiteLink href="https://caskeycoding.com" rel="me noopener">
+        <div className="flex flex-col md:flex-row md:items-center gap-0 md:gap-6">
+          <p className="flex flex-wrap items-center gap-x-1.5">
+            <span>The engineering side:</span>
+            <CrossSiteLink
+              href="https://caskeycoding.com"
+              rel="me noopener"
+              className="inline-flex items-center min-h-11"
+            >
               <span className="whitespace-nowrap">
                 <Image
                   src="/caskey-coding-mark.svg"
@@ -40,6 +44,7 @@ export function Footer() {
                 href="https://www.linkedin.com/in/ericrcaskey"
                 rel="me noopener"
                 target="_blank"
+                className="inline-flex items-center min-h-11"
               >
                 LinkedIn
               </a>
@@ -49,12 +54,15 @@ export function Footer() {
                 href="https://github.com/CaskeyCoding"
                 rel="me noopener"
                 target="_blank"
+                className="inline-flex items-center min-h-11"
               >
                 GitHub
               </a>
             </li>
             <li>
-              <Link href="/privacy">Privacy</Link>
+              <Link href="/privacy" className="inline-flex items-center min-h-11">
+                Privacy
+              </Link>
             </li>
           </ul>
         </div>
