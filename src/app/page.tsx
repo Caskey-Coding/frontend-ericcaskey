@@ -37,8 +37,11 @@ export default function Home() {
           />
         </div>
         <p className="identity-intro text-lg leading-relaxed text-pretty" data-intro>
-          I build platforms that help engineers make changes to production
-          systems safely and see how their applications are running.
+          I architect multi-region control planes and deterministic guardrails
+          for automated infrastructure and AI-assisted delivery: systems behind
+          500,000 cumulative pre-execution safety checks and
+          3,000,000 standardized monitors in production at Amazon, paired with
+          open-source evaluation gates and agent verification tools.
         </p>
         <div className="identity-cta">
           <Link href="/work#projects" className="btn-primary">
@@ -57,23 +60,65 @@ export default function Home() {
         </p>
       </aside>
 
-      <section id="selected-projects" aria-labelledby="selected-projects-heading" className="flex flex-col gap-4">
-        <h2 id="selected-projects-heading" className="text-xl font-semibold [letter-spacing:var(--ls-tight)]">Selected projects</h2>
-        <p className="leading-relaxed text-pretty" data-home-project="Loop Harness">
-          <strong>Loop Harness</strong> gives a coding agent one backlog item
-          at a time. The item carries the checks it has to pass and identifies
-          work that needs a human. The backlog format and the rules for running
-          the loop are both public.{' '}
-          <a href="https://github.com/CaskeyCoding/loop-harness" rel="noopener">Inspect the protocol</a>
-        </p>
-        <p className="leading-relaxed text-pretty" data-home-project="SpecSelf">
-          <strong>SpecSelf</strong> lets me keep principles, goals, and
-          decisions in plain Markdown. An agent can point out that a project
-          serves none of my goals. I decide whether to change the project or
-          reconsider the goal. You can try a weekly review with fictional data
-          before writing anything about yourself.{' '}
-          <CrossSiteLink href="https://specself.ai/start/" rel="noopener">Try the worked example</CrossSiteLink>
-        </p>
+      <section id="selected-projects" aria-labelledby="selected-projects-heading" className="flex flex-col gap-5">
+        <div className="flex flex-col gap-1">
+          <p className="eyebrow">Open source</p>
+          <h2 id="selected-projects-heading" className="text-xl font-semibold [letter-spacing:var(--ls-tight)]">Selected projects</h2>
+        </div>
+        <div className="sr-tiles">
+          <article className="sr-tile sr-tile--card" data-home-project="Ballast">
+            <span className="k">Grounded RAG</span>
+            <h3 className="t"><strong>Ballast</strong></h3>
+            <p className="d">
+              Grounded RAG system, guardrails gateway, and evaluation gate:
+              89/89 answer-or-decline evaluation calls on its dated 2026-08-16
+              run, with a pure-stdlib provenance semilattice and budgeted
+              context packing.
+            </p>
+            <div className="flex flex-wrap gap-x-4 gap-y-2 mt-3 text-sm font-medium text-accent">
+              <CrossSiteLink href="https://caskeycoding.com/guides/ballast" rel="noopener">Read the Ballast guide</CrossSiteLink>
+            </div>
+          </article>
+
+          <article className="sr-tile sr-tile--card" data-home-project="Loop Harness">
+            <span className="k">Agent loop</span>
+            <h3 className="t"><strong>Loop Harness</strong></h3>
+            <p className="d">
+              Versioned backlog schema, one-item agent loop protocol, and
+              pure-stdlib pre-push verification gates. The agent takes one item
+              at a time and stops when work needs a human.
+            </p>
+            <div className="flex flex-wrap gap-x-4 gap-y-2 mt-3 text-sm font-medium text-accent">
+              <CrossSiteLink href="https://caskeycoding.com/guides/loop-harness" rel="noopener">Read the Loop Harness guide</CrossSiteLink>
+              <a href="https://github.com/CaskeyCoding/loop-harness" rel="noopener">Inspect the protocol</a>
+            </div>
+          </article>
+
+          <article className="sr-tile sr-tile--card" data-home-project="Caskey Coding Public MCP">
+            <span className="k">Serverless MCP</span>
+            <h3 className="t"><strong>Caskey Coding Public MCP</strong></h3>
+            <p className="d">
+              Stateless 14-tool Streamable-HTTP MCP server on AWS Lambda with
+              Ed25519 DNS TXT ownership proof and a 100/100 directory score.
+            </p>
+            <div className="flex flex-wrap gap-x-4 gap-y-2 mt-3 text-sm font-medium text-accent">
+              <CrossSiteLink href="https://caskeycoding.com/mcp" rel="noopener">Explore Public MCP</CrossSiteLink>
+            </div>
+          </article>
+
+          <article className="sr-tile sr-tile--card" data-home-project="SpecSelf">
+            <span className="k">Personal OS</span>
+            <h3 className="t"><strong>SpecSelf</strong></h3>
+            <p className="d">
+              Plain-Markdown life operating system where agents surface
+              coherence gaps and the person authors every decision.
+            </p>
+            <div className="flex flex-wrap gap-x-4 gap-y-2 mt-3 text-sm font-medium text-accent">
+              <CrossSiteLink href="https://specself.ai" rel="noopener">Explore SpecSelf</CrossSiteLink>
+              <CrossSiteLink href="https://specself.ai/start/" rel="noopener">Try the worked example</CrossSiteLink>
+            </div>
+          </article>
+        </div>
       </section>
 
       <section id="writing" aria-labelledby="writing-heading" className="flex flex-col gap-4">

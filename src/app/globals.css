@@ -476,5 +476,7 @@ textarea.field-input { resize: vertical; }
 .sr-tile .k { font-family: var(--font-code); font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent); display: block; margin-bottom: 0.4rem; }
 .sr-tile .t { font-family: var(--font-sans); font-weight: 600; font-size: 1.1rem; color: var(--color-text-primary); display: flex; align-items: center; gap: 0.4rem; }
 .sr-tile .d { margin: 0.35rem 0 0; color: var(--color-text-secondary); font-size: 0.92rem; line-height: 1.55; }
+.sr-tile--card { display: flex; flex-direction: column; min-width: 0; }
+.sr-tile--card .d { flex: 1; }
 .sr-tiles--3 { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 640px) { .sr-tiles--3 { grid-template-columns: 1fr; } }
