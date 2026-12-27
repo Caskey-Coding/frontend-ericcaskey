@@ -75,7 +75,7 @@ export default function Home() {
               run, with a pure-stdlib provenance semilattice and budgeted
               context packing.
             </p>
-            <div className="flex flex-wrap gap-x-4 gap-y-2 mt-3 text-sm font-medium text-accent">
+            <div className="flex flex-wrap gap-x-5 gap-y-0 mt-1 text-sm font-medium text-accent [&_a]:inline-flex [&_a]:items-center [&_a]:min-h-11">
               <CrossSiteLink href="https://caskeycoding.com/guides/ballast" rel="noopener">Read the Ballast guide</CrossSiteLink>
             </div>
           </article>
@@ -88,7 +88,7 @@ export default function Home() {
               pure-stdlib pre-push verification gates. The agent takes one item
               at a time and stops when work needs a human.
             </p>
-            <div className="flex flex-wrap gap-x-4 gap-y-2 mt-3 text-sm font-medium text-accent">
+            <div className="flex flex-wrap gap-x-5 gap-y-0 mt-1 text-sm font-medium text-accent [&_a]:inline-flex [&_a]:items-center [&_a]:min-h-11">
               <CrossSiteLink href="https://caskeycoding.com/guides/loop-harness" rel="noopener">Read the Loop Harness guide</CrossSiteLink>
               <a href="https://github.com/CaskeyCoding/loop-harness" rel="noopener">Inspect the protocol</a>
             </div>
@@ -101,7 +101,7 @@ export default function Home() {
               Stateless 14-tool Streamable-HTTP MCP server on AWS Lambda with
               Ed25519 DNS TXT ownership proof and a 100/100 directory score.
             </p>
-            <div className="flex flex-wrap gap-x-4 gap-y-2 mt-3 text-sm font-medium text-accent">
+            <div className="flex flex-wrap gap-x-5 gap-y-0 mt-1 text-sm font-medium text-accent [&_a]:inline-flex [&_a]:items-center [&_a]:min-h-11">
               <CrossSiteLink href="https://caskeycoding.com/mcp" rel="noopener">Explore Public MCP</CrossSiteLink>
             </div>
           </article>
@@ -113,7 +113,7 @@ export default function Home() {
               Plain-Markdown life operating system where agents surface
               coherence gaps and the person authors every decision.
             </p>
-            <div className="flex flex-wrap gap-x-4 gap-y-2 mt-3 text-sm font-medium text-accent">
+            <div className="flex flex-wrap gap-x-5 gap-y-0 mt-1 text-sm font-medium text-accent [&_a]:inline-flex [&_a]:items-center [&_a]:min-h-11">
               <CrossSiteLink href="https://specself.ai" rel="noopener">Explore SpecSelf</CrossSiteLink>
               <CrossSiteLink href="https://specself.ai/start/" rel="noopener">Try the worked example</CrossSiteLink>
             </div>

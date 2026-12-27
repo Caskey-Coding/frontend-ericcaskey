@@ -116,7 +116,7 @@ export function Nav() {
       <div className="mx-auto w-full max-w-3xl px-6 flex items-center justify-between gap-2 min-h-[var(--nav-height)]">
         <Link
           href="/"
-          className="inline-flex shrink-0 items-center min-h-11 font-semibold tracking-tight text-text"
+          className="inline-flex shrink-0 items-center min-h-11 min-w-11 font-semibold tracking-tight text-text"
           style={{ fontSize: '1.0625rem' }}
           aria-label="EC — Eric Caskey, home"
         >

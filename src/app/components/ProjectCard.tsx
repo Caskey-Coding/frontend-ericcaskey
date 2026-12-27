@@ -5,7 +5,7 @@ import type { PersonalProject } from '../lib/work';
 // The base `a { color: inherit }` rule is unlayered, so it outranks a color
 // utility on the anchor itself. The accent color is set on the wrapper below
 // and each link inherits it.
-const LINK_CLASS = 'inline-flex items-center gap-1.5 text-sm font-medium';
+const LINK_CLASS = 'inline-flex items-center gap-1.5 min-h-11 text-sm font-medium';
 
 // Eric's own sites carry the theme handoff (CrossSiteLink); other hosts, such
 // as GitHub, get a plain anchor so no theme query leaves the family of sites.
@@ -34,7 +34,7 @@ function ProjectAction({ href, cta }: { href: string; cta: string }) {
 // never one link wrapping the whole card.
 function ProjectActions({ project, className = '' }: { project: PersonalProject; className?: string }) {
   return (
-    <div className={`flex flex-wrap gap-x-5 gap-y-2 text-accent ${className}`} data-project-actions>
+    <div className={`flex flex-wrap gap-x-5 gap-y-0 text-accent ${className}`} data-project-actions>
       <ProjectAction href={project.href} cta={project.cta} />
       {project.secondary && (
         <ProjectAction href={project.secondary.href} cta={project.secondary.cta} />
@@ -69,7 +69,7 @@ export function ProjectCard({
           {project.dates && <span className="text-sm text-muted tabular-nums">{project.dates}</span>}
         </div>
         <p className="d">{project.description}</p>
-        <ProjectActions project={project} className="mt-3" />
+        <ProjectActions project={project} className="mt-1" />
       </div>
     );
   }
