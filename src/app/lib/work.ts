@@ -24,7 +24,7 @@ export const employers: Employer[] = [
     oneLineImpact:
       'Architected a workflow orchestration platform built safe by default: validation guardrails run before every automated change, and a spec-as-code system gives AI coding agents curated context instead of raw access. I also own the monitoring platform that standardizes monitors across application stages.',
     metrics: [
-      { label: 'guardrails', value: '500,000 cumulative safety checks' },
+      { label: 'guardrails', value: '1,500,000 cumulative safety checks on workflow executions' },
       { label: 'monitoring', value: '3 million monitors' },
       { label: 'monitoring coverage', value: '2,750+ application stages' },
     ],

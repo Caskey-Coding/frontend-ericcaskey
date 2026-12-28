@@ -80,7 +80,7 @@ test('employer metrics appear once each on /work, in their own employer, and hom
   await page.goto('/work');
   const body = await page.locator('body').innerText();
   for (const [employer, metrics] of [
-    ['Amazon', ['500,000 cumulative safety checks', '3 million monitors', '2,750+ application stages']],
+    ['Amazon', ['1,500,000 cumulative safety checks on workflow executions', '3 million monitors', '2,750+ application stages']],
     ['Prudential Financial', ['18,000', '200,000+ administrative actions', '60,000 corporate users']],
   ] as const) {
     const entry = page.locator(`article[data-employer="${employer}"]`);

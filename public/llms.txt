@@ -2,7 +2,7 @@
 
 > Senior Software Engineer at Amazon. I build the systems other engineers depend on.
 
-Fifteen years in enterprise infrastructure. I joined Amazon in June 2022 and have held the Senior Software Engineer title since August 2024. There I architect a workflow orchestration platform whose guardrails have run 500,000 cumulative safety checks, and own the monitoring platform that keeps 3 million monitors standardized across 2,750+ application stages. From April 2013 to June 2022 I worked at Prudential Financial, moving from Remote Access Analyst to Senior Remote Access SRE to Cloud Engineer in Site Reliability Engineering. There I built the MFA self-service portal used over 18,000 times in six languages and kept the VPN running for 60,000 corporate users through the early months of COVID.
+Fifteen years in enterprise infrastructure. I joined Amazon in June 2022 and have held the Senior Software Engineer title since August 2024. There I architect a workflow orchestration platform whose guardrails have run 1,500,000 cumulative safety checks on workflow executions, and own the monitoring platform that keeps 3 million monitors standardized across 2,750+ application stages. From April 2013 to June 2022 I worked at Prudential Financial, moving from Remote Access Analyst to Senior Remote Access SRE to Cloud Engineer in Site Reliability Engineering. There I built the MFA self-service portal used over 18,000 times in six languages and kept the VPN running for 60,000 corporate users through the early months of COVID.
 
 This site covers the person and the career: employment history, how to reach me, a short reading shelf. I write up what I build at [caskeycoding.com](https://caskeycoding.com): case studies with the design decisions and the limits, a lesson series on running an engineering team of one, and a lab of working experiments. The open-source projects are personal work, separate from my role at Amazon. The Amazon and Prudential work described here is employment and implies no employer endorsement.
 
@@ -15,7 +15,7 @@ This site covers the person and the career: employment history, how to reach me,
 - Location: New Jersey, United States
 - Career start: 2011, as a Workforce Opportunity Services consultant
 - Scale: 3,000,000 monitors standardized across 2,750+ application stages
-- Safety: 500,000 cumulative safety checks run by the orchestration platform's guardrails
+- Safety: 1,500,000 cumulative safety checks on workflow executions run by the orchestration platform's guardrails
 - Continuity: 60,000 corporate users kept online through the early months of COVID
 - Automation: 200,000+ administrative actions automated; MFA self-service portal used 18,000+ times in six languages
 - Open-source projects and writing: [Caskey Coding](https://caskeycoding.com)

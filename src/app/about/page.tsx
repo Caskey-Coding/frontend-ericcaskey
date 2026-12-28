@@ -144,8 +144,8 @@ export default function About() {
           and mentored eight new-to-industry engineers in New York. In August
           2024 I moved into my current role as a Senior Software Engineer on a
           platform team, architecting a multi-region workflow orchestration
-          control plane whose guardrails have run 500,000 cumulative safety checks,
-          validating every change before it lands. Since then I have mentored
+          control plane whose guardrails have run 1,500,000 cumulative safety checks
+          on workflow executions, validating every change before it lands. Since then I have mentored
           engineers on three continents. The lesson carried over from
           Prudential intact: the platforms worth building are the ones that
           stay quiet while everything they watch does not.

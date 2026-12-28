@@ -9,7 +9,7 @@ import { test, expect, type Page } from '@playwright/test';
 test.use({ reducedMotion: 'reduce' });
 
 const HERO_INTRO =
-  'I architect multi-region control planes and deterministic guardrails for automated infrastructure and AI-assisted delivery: systems behind 500,000 cumulative pre-execution safety checks and 3,000,000 standardized monitors in production at Amazon, paired with open-source evaluation gates and agent verification tools.';
+  'I architect multi-region control planes and deterministic guardrails for automated infrastructure and AI-assisted delivery: systems behind 1,500,000 cumulative pre-execution safety checks on workflow executions and 3,000,000 standardized monitors in production at Amazon, paired with open-source evaluation gates and agent verification tools.';
 const HERO_ACTION = 'Explore my platform experiments →';
 
 // Home "Selected projects": project name, then its action links in order.

@@ -1,4 +1,4 @@
-# Eric Caskey, full text (manually updated 2026-12-25 to match the page sources)
+# Eric Caskey, full text (manually updated 2026-12-28 to match the page sources)
 
 ## [Home](https://ericcaskey.com/)
 
@@ -57,7 +57,7 @@ From there I moved up through Remote Access SRE and Senior Remote Access SRE at 
 
 My last year there, from July 2021, was as a Cloud Engineer in Site Reliability Engineering: hands-on AWS and Azure ownership at Fortune 100 scale, building the monitoring flow that alerted leadership channels to global cloud outages in real time and partnering with application teams to unblock deployments between on-prem and the cloud. It was a deliberate pivot, and it is the year that made the next move possible.
 
-In June 2022 I joined Amazon, where I built a monitoring lifecycle platform that onboarded more than 2,750 application stages and brought 3 million monitors under standardized management, and hired and mentored eight new-to-industry engineers in New York. In August 2024 I moved into my current role as a Senior Software Engineer on a platform team, architecting a multi-region workflow orchestration control plane whose guardrails have run 500,000 cumulative safety checks, validating every change before it lands. Since then I have mentored engineers on three continents. The lesson carried over from Prudential intact: the platforms worth building are the ones that stay quiet while everything they watch does not.
+In June 2022 I joined Amazon, where I built a monitoring lifecycle platform that onboarded more than 2,750 application stages and brought 3 million monitors under standardized management, and hired and mentored eight new-to-industry engineers in New York. In August 2024 I moved into my current role as a Senior Software Engineer on a platform team, architecting a multi-region workflow orchestration control plane whose guardrails have run 1,500,000 cumulative safety checks on workflow executions, validating every change before it lands. Since then I have mentored engineers on three continents. The lesson carried over from Prudential intact: the platforms worth building are the ones that stay quiet while everything they watch does not.
 
 Outside work I carry the same convictions into an engineering team of one: one engineer, a fleet of AI coding agents, and a spec-driven method where every feature starts as a written spec and nothing merges until it passes the same gate the pipeline runs. Caskey Coding carries the case studies, a lesson series that teaches the setup one file at a time, architecture guides that show how the repo stays organized, and backtests that report what did not work. The builds include Ballast, an open-source RAG system engineered to refuse when it should; SpecSelf, a spec-driven operating system for a life whose agents read but never write; a C++ options engine tuned to 215 million prices a second; and AI finance tools where the model narrates numbers it is never allowed to derive. The selected builds are on [the work page](https://ericcaskey.com/work); the full writeups live on Caskey Coding.
 
@@ -104,7 +104,7 @@ Experience
 
 Amazon, Software Engineer → Senior Software Engineer, Jun 2022 – Present: Architected a workflow orchestration platform built safe by default: validation guardrails run before every automated change, and a spec-as-code system gives AI coding agents curated context instead of raw access. I also own the monitoring platform that standardizes monitors across application stages.
 Joined in June 2022 to build the monitoring lifecycle platform. Senior Software Engineer since August 2024, working on workflow orchestration.
-guardrails: 500,000 cumulative safety checks
+guardrails: 1,500,000 cumulative safety checks on workflow executions
 monitoring: 3 million monitors
 monitoring coverage: 2,750+ application stages
 [Case study on Caskey Coding →](https://caskeycoding.com/case-studies/workflow-orchestration)

@@ -13,7 +13,7 @@ const loopHarnessLink = '<a href="https://github.com/CaskeyCoding/loop-harness" 
 const writing = `<section id="writing"><h2>Writing</h2><p>I write about the decisions behind the software. <a href="/writing">Browse selected writing</a></p></section>`;
 const contact = `<section id="get-in-touch"><h2>Get in touch</h2><p>I read every message.</p><a href="/contact">Send me a note</a></section>`;
 const identity = `<header data-identity="spec"><h1>Eric Caskey</h1><img src="/eric-caskey-avatar-160.jpg" width="80" height="80" alt="Eric Caskey"></header>`;
-const metrics = `<article data-employer="Amazon"><p>500,000 cumulative safety checks</p><p>The monitoring platform owns 3 million monitors and 2,750+ application stages.</p></article><article data-employer="Prudential Financial"><p>18,000 uses; 200,000+ administrative actions; 60,000 corporate users.</p></article>`;
+const metrics = `<article data-employer="Amazon"><p>1,500,000 cumulative safety checks on workflow executions</p><p>The monitoring platform owns 3 million monitors and 2,750+ application stages.</p></article><article data-employer="Prudential Financial"><p>18,000 uses; 200,000+ administrative actions; 60,000 corporate users.</p></article>`;
 const person = `<script type="application/ld+json">${JSON.stringify({ '@type': 'Person', '@id': 'https://ericcaskey.com/#person', image: 'https://ericcaskey.com/eric-caskey-1200.jpg' })}</script>`;
 const home = `${identity}${projects}${writing}${contact}${person}`;
 const assets = '<script src="/_next/static/app.js"></script><link rel="stylesheet" href="/_next/static/app.css">';
@@ -140,7 +140,7 @@ for (const [name, body, error] of [
   ['script-only heading', home.replace('<h1>Eric Caskey</h1>', '<script type="application/json">"<h1>Eric Caskey</h1>"</script>'), /heading/],
   ['changed full Person image', home.replace('eric-caskey-1200.jpg', 'avatar.jpg'), /Person image/],
   ['large avatar source', home.replace('/eric-caskey-avatar-160.jpg', '/eric-caskey-1200.jpg'), /avatar/],
-  ...['500,000', '3 million', '2,750+', '18,000', '200,000+', '60,000'].map(metric => [`duplicate ${metric}`, `${home}${metrics}<p>${metric}</p>`, /metric.*at most once/]),
+  ...['1,500,000', '3 million', '2,750+', '18,000', '200,000+', '60,000'].map(metric => [`duplicate ${metric}`, `${home}${metrics}<p>${metric}</p>`, /metric.*at most once/]),
 ]) {
   test(`strict preflight and live check reject ${name}`, async t => {
     const config = fixture(t);
@@ -160,7 +160,7 @@ test('strict missing content cannot reach AWS', async t => {
 
 test('script/schema metric copies do not count as visible duplicates', async t => {
   const config = fixture(t);
-  writeFileSync(join(config.outDir, 'index.html'), document(`${home}${metrics}<script>self.__next_f.push(${JSON.stringify(metrics)})</script><style>/* 500,000 */</style><!-- 500,000 -->`));
+  writeFileSync(join(config.outDir, 'index.html'), document(`${home}${metrics}<script>self.__next_f.push(${JSON.stringify(metrics)})</script><style>/* 1,500,000 */</style><!-- 1,500,000 -->`));
   validateExport(config);
   await verifyLive(contactApi, liveFixture(config));
 });
@@ -207,7 +207,7 @@ test('identity-html strips nested scripts, nested comments, and malformed script
     '<SCRIPT type="text/javascript"><h1>Fake</h1></SCRIPT\t\n bar>',
     '<script data-expr="1>0"><h1>Fake</h1></script>',
     '<script src="x"',
-    '<style>/* 500,000 */</style\t\n bar>',
+    '<style>/* 1,500,000 */</style\t\n bar>',
     '<template><h1>Fake</h1></template\t\n bar>',
   ]) {
     const stripped = stripCommentsAndRawElements(payload);
@@ -240,8 +240,8 @@ test('identity-html strips nested scripts, nested comments, and malformed script
   const malformedJsonLdPerson = person.replace('</script>', '</script\t\n bar>');
   const validWithNoise = document(
     `${identity}${projects}${writing}${contact}${malformedJsonLdPerson}` +
-    '<!<!-- inner -->-- 500,000 -->' +
-    '<scr<script></script>ipt>500,000</script\t\n bar>' +
+    '<!<!-- inner -->-- 1,500,000 -->' +
+    '<scr<script></script>ipt>1,500,000</script\t\n bar>' +
     `${metrics}`,
   );
   assertIdentityContent(validWithNoise);
