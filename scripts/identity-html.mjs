@@ -10,7 +10,7 @@ const HOME_LINKS = [
   ['writing', '/writing'],
   ['get-in-touch', '/contact'],
 ];
-const METRICS = ['500,000', '3 million', '2,750+', '18,000', '200,000+', '60,000'];
+const METRICS = ['1,500,000', '3 million', '2,750+', '18,000', '200,000+', '60,000'];
 const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr']);
 
 function decode(value) {

@@ -39,9 +39,10 @@ export default function Home() {
         <p className="identity-intro text-lg leading-relaxed text-pretty" data-intro>
           I architect multi-region control planes and deterministic guardrails
           for automated infrastructure and AI-assisted delivery: systems behind
-          500,000 cumulative pre-execution safety checks and
-          3,000,000 standardized monitors in production at Amazon, paired with
-          open-source evaluation gates and agent verification tools.
+          1,500,000 cumulative pre-execution safety checks on workflow
+          executions and 3,000,000 standardized monitors in production at
+          Amazon, paired with open-source evaluation gates and agent
+          verification tools.
         </p>
         <div className="identity-cta">
           <Link href="/work#projects" className="btn-primary">

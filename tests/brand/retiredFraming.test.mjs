@@ -176,8 +176,8 @@ function numberHits(file, text) {
   text.split('\n').forEach((line, index) => {
     const where = `${file}:${index + 1}`;
     if (/3 million|3,000,000/.test(line) && !/monitor/i.test(line)) hits.push(`${where}: 3 million without monitor`);
-    if (/500,000/.test(line) && /per day|a day|daily|\/day/i.test(line)) hits.push(`${where}: 500,000 stated per day`);
-    if (/500,000/.test(line) && /safety checks/i.test(line) && !/cumulative/i.test(line)) hits.push(`${where}: 500,000 safety checks without cumulative`);
+    if (/1,500,000|1\.5 million/i.test(line) && /per day|a day|daily|\/day/i.test(line)) hits.push(`${where}: 1,500,000 stated per day`);
+    if (/1,500,000|1\.5 million/i.test(line) && /safety checks/i.test(line) && !/cumulative/i.test(line)) hits.push(`${where}: 1,500,000 safety checks without cumulative`);
   });
   return hits;
 }
@@ -255,10 +255,10 @@ test('open-source-first: the 1b and 1c rules catch their fixtures and pass the p
   for (const other of GOVERNED_FILES.filter(file => file !== PERMITTED_SENTENCE_FILE)) {
     assert.ok(forbiddenHits(other, contactLine).length > 0, `the permitted sentence is flagged in ${other}`);
   }
-  for (const sample of ['3 million safety checks', '500,000 safety checks', '500,000 cumulative safety checks a day']) {
+  for (const sample of ['3 million safety checks', '1,500,000 safety checks', '1,500,000 cumulative safety checks a day']) {
     assert.ok(numberHits('sample', sample).length > 0, sample);
   }
-  for (const allowed of ['3 million monitors', '3,000,000 monitors standardized', '500,000 cumulative safety checks']) {
+  for (const allowed of ['3 million monitors', '3,000,000 monitors standardized', '1,500,000 cumulative safety checks on workflow executions']) {
     assert.deepEqual(numberHits('sample', allowed), [], allowed);
   }
 });
