@@ -32,20 +32,39 @@ test('caskeyCodingUrl preserves existing queries and fragments and leaves other 
   expect(url.hash).toBe('#safety-checks-result');
   expect(caskeyCodingUrl('https://specself.ai/start/')).toBe('https://specself.ai/start/');
   expect(caskeyCodingUrl('/work#projects')).toBe('/work#projects');
+  expect(caskeyCodingUrl('/feed.xml')).toBe('/feed.xml');
 });
 
-test('server-rendered Caskey Coding anchors carry handoff parameters on every changed surface', async ({ browser, baseURL }) => {
+test('server-rendered page-body Caskey Coding anchors carry handoff parameters', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
   const page = await context.newPage();
-  for (const route of ['/', '/work', '/writing', '/about']) {
+  for (const route of ['/work', '/writing', '/about']) {
     await page.goto(route);
-    const anchors = page.locator('a[href^="https://caskeycoding.com"]');
+    const anchors = page.locator(`main a[href^="https://caskeycoding.com"]`);
     expect(await anchors.count(), `${route} has Caskey Coding anchors`).toBeGreaterThan(0);
     for (const href of await anchors.evaluateAll(elements => elements.map(element => element.getAttribute('href')))) {
       expectHandoff(href);
     }
   }
   await context.close();
+});
+
+test('global chrome and the homepage keep theme-only cross-site links', async ({ page }) => {
+  for (const route of ['/', '/work', '/writing', '/about']) {
+    await page.goto(route);
+    const chromeLinks = page.locator('body > header a[href^="https://caskeycoding.com"], body > footer a[href^="https://caskeycoding.com"]');
+    for (const href of await chromeLinks.evaluateAll(elements => elements.map(element => element.getAttribute('href')))) {
+      const url = new URL(href ?? '');
+      expect(url.searchParams.has('theme')).toBe(true);
+      expect(url.search).not.toContain('utm_');
+    }
+    if (route === '/') {
+      const homepageLinks = page.locator('main a[href^="https://caskeycoding.com"]');
+      for (const href of await homepageLinks.evaluateAll(elements => elements.map(element => element.getAttribute('href')))) {
+        expect(new URL(href ?? '').search).not.toContain('utm_');
+      }
+    }
+  }
 });
 
 test('work exposes six interactive proofs, the gallery, and the dated safety-check anchor', async ({ page }) => {
@@ -72,7 +91,7 @@ test('work exposes six interactive proofs, the gallery, and the dated safety-che
   await expect(gallery).toContainText('First Impressions');
 
   const amazon = page.locator('article[data-employer="Amazon"] > a').first();
-  await expect(amazon).toContainText('1,500,000 cumulative safety checks on workflow executions (as of April 2026)');
+  await expect(amazon).toContainText('1,500,000 cumulative safety checks on workflow executions (as of December 2026)');
   const amazonUrl = new URL(await amazon.getAttribute('href') ?? '');
   expect(amazonUrl.pathname).toBe('/case-studies/workflow-orchestration');
   expect(amazonUrl.hash).toBe('#safety-checks-result');

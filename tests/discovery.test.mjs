@@ -46,11 +46,14 @@ test('llms.txt advertises discovery and OpenAPI endpoints without campaign param
     'https://mcp.caskeycoding.com/.well-known/mcp.json',
     'https://caskeycoding.com/mcp',
     'https://ericcaskey.com/work#interactive-proofs',
+    'https://ericcaskey.com/feed.xml',
     'https://caskeycoding.com/art',
     'https://caskeycoding.com/llms.txt',
   ]) {
     assert.ok(llms.includes(url), `llms.txt is missing ${url}`);
   }
   assert.match(llms, /Read-only HTTP access for non-MCP OpenAPI agents/);
+  const datedSafetyFigures = llms.match(/1,500,000 cumulative safety checks[^\n]*\(as of December 2026\)/g) ?? [];
+  assert.equal(datedSafetyFigures.length, 2, 'both llms.txt safety-check references carry the December measurement date');
   assert.doesNotMatch(llms, /[?&]utm_/i);
 });

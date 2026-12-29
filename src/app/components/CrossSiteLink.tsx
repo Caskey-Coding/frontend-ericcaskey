@@ -1,24 +1,19 @@
 'use client';
 
 import { useEffect, useRef, type AnchorHTMLAttributes } from 'react';
-import { caskeyCodingUrl } from '../lib/caskeyCodingUrl';
 import { withThemeQuery } from '../lib/theme';
 
-type Props = AnchorHTMLAttributes<HTMLAnchorElement> & {
-  href: string;
-  contentTag?: string;
-};
+type Props = AnchorHTMLAttributes<HTMLAnchorElement> & { href: string };
 
 /** Keep outbound hrefs current for clicks, copy-link and open-in-new-tab. */
-export function CrossSiteLink({ href, contentTag, children, ...rest }: Props) {
+export function CrossSiteLink({ href, children, ...rest }: Props) {
   const ref = useRef<HTMLAnchorElement | null>(null);
-  const trackedHref = caskeyCodingUrl(href, contentTag);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const sync = () => {
-      el.href = withThemeQuery(trackedHref);
+      el.href = withThemeQuery(href);
     };
     sync();
     const observer = new MutationObserver(sync);
@@ -30,10 +25,10 @@ export function CrossSiteLink({ href, contentTag, children, ...rest }: Props) {
       el.removeEventListener('mouseenter', sync);
       el.removeEventListener('focus', sync);
     };
-  }, [trackedHref]);
+  }, [href]);
 
   return (
-    <a ref={ref} href={trackedHref} {...rest}>
+    <a ref={ref} href={href} {...rest}>
       {children}
     </a>
   );

@@ -5,6 +5,7 @@ import { Headshot } from '../components/Headshot';
 import { CrossSiteLink } from '../components/CrossSiteLink';
 import { ogAboutImage } from '../lib/og';
 import { BreadcrumbJsonLd } from '../components/BreadcrumbJsonLd';
+import { caskeyCodingUrl } from '../lib/caskeyCodingUrl';
 
 export const metadata: Metadata = {
   title: { absolute: 'About Eric Caskey | Platform Engineering & AI Reliability' },
@@ -210,7 +211,7 @@ export default function About() {
           I publish long-form essays on workflow orchestration, safety-critical
           platforms, and spec-driven development at{' '}
           <strong>
-            <CrossSiteLink href="https://caskeycoding.com" rel="noopener">
+            <CrossSiteLink href={caskeyCodingUrl('https://caskeycoding.com')} rel="noopener">
               Caskey Coding
             </CrossSiteLink>
           </strong>
@@ -222,7 +223,7 @@ export default function About() {
         </p>
         <p className="leading-relaxed text-pretty">
           I write up what I build at{' '}
-          <CrossSiteLink href="https://caskeycoding.com" rel="noopener">caskeycoding.com</CrossSiteLink>
+          <CrossSiteLink href={caskeyCodingUrl('https://caskeycoding.com')} rel="noopener">caskeycoding.com</CrossSiteLink>
           : case studies with the design decisions and the limits, a lesson
           series on running an engineering team of one, and a lab of working
           experiments.

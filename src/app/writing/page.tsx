@@ -5,6 +5,7 @@ import { ExternalLinkIcon } from '../components/ExternalLinkIcon';
 import { ogWritingImage } from '../lib/og';
 import { BreadcrumbJsonLd } from '../components/BreadcrumbJsonLd';
 import writingShelf from '../../data/writing-shelf.json';
+import { caskeyCodingUrl } from '../lib/caskeyCodingUrl';
 
 export const metadata: Metadata = {
   title: 'Writing',
@@ -188,7 +189,7 @@ export default function Writing() {
           distributed-system safety, and AI reliability, alongside personal
           essays about running and family.
           The full archive is on{' '}
-          <CrossSiteLink href="https://caskeycoding.com/blog" rel="noopener">
+          <CrossSiteLink href={caskeyCodingUrl('https://caskeycoding.com/blog')} rel="noopener">
             Caskey Coding
           </CrossSiteLink>
           .
@@ -210,7 +211,7 @@ export default function Writing() {
 
       <section className="flex flex-col border-t border-border">
         {essays.map((e) => (
-          <EssayRow key={e.url} {...e} />
+          <EssayRow key={e.url} {...e} url={caskeyCodingUrl(e.url)} />
         ))}
       </section>
 
@@ -223,7 +224,7 @@ export default function Writing() {
         </h2>
         <ul className="flex flex-col border-t border-border list-none p-0 m-0">
           {references.map((r) => (
-            <ReferenceRow key={r.url} {...r} />
+            <ReferenceRow key={r.url} {...r} url={caskeyCodingUrl(r.url)} />
           ))}
         </ul>
       </nav>

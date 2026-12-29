@@ -6,6 +6,7 @@ import { employers, personalProjects } from '../lib/work';
 import { CrossSiteLink } from '../components/CrossSiteLink';
 import { ogWorkImage } from '../lib/og';
 import { BreadcrumbJsonLd } from '../components/BreadcrumbJsonLd';
+import { caskeyCodingUrl } from '../lib/caskeyCodingUrl';
 
 export const metadata: Metadata = {
   title: 'Work',
@@ -198,7 +199,7 @@ export default function Work() {
         <p className="sub">
           My career in platforms and infrastructure, followed by what I build
           on my own time. The architectural decisions are in the{' '}
-          <CrossSiteLink href="https://caskeycoding.com/case-studies" rel="noopener">
+          <CrossSiteLink href={caskeyCodingUrl('https://caskeycoding.com/case-studies')} rel="noopener">
             Caskey Coding case studies
           </CrossSiteLink>
           .
@@ -217,7 +218,11 @@ export default function Work() {
         </div>
         <div className="flex flex-col border-t border-border">
           {employers.map((e) => (
-            <TimelineItem key={e.company} {...e} />
+            <TimelineItem
+              key={e.company}
+              {...e}
+              href={e.href ? caskeyCodingUrl(e.href) : undefined}
+            />
           ))}
         </div>
       </section>
@@ -246,7 +251,7 @@ export default function Work() {
           work. Most link to the live tool, the writeup, or the playground on
           Caskey Coding. The finance work is engineering, not investment
           advice. I write up what I build at{' '}
-          <CrossSiteLink href="https://caskeycoding.com" rel="noopener">
+          <CrossSiteLink href={caskeyCodingUrl('https://caskeycoding.com')} rel="noopener">
             caskeycoding.com
           </CrossSiteLink>
           : case studies with the design decisions and the limits, a lesson
@@ -258,11 +263,15 @@ export default function Work() {
         </p>
         <div className="sr-tiles">
           {tools.map((t) => t.project ? (
-            <ProjectCard key={t.name} project={t.project} variant="tile" />
+            <ProjectCard
+              key={t.name}
+              project={{ ...t.project, href: caskeyCodingUrl(t.project.href) }}
+              variant="tile"
+            />
           ) : (
             <CrossSiteLink
               key={t.name}
-              href={t.url}
+              href={caskeyCodingUrl(t.url)}
               rel="noopener"
               className="sr-tile link-plain"
             >
@@ -291,7 +300,7 @@ export default function Work() {
               <ul className="proof-list">
                 {group.proofs.map((proof) => (
                   <li key={proof.url}>
-                    <CrossSiteLink href={proof.url} rel="noopener" className="proof-row link-plain">
+                    <CrossSiteLink href={caskeyCodingUrl(proof.url)} rel="noopener" className="proof-row link-plain">
                       <span className="proof-name">{proof.name}</span>
                       <span className="proof-description">{proof.description}</span>
                       <span aria-hidden="true" className="proof-arrow">→</span>
@@ -306,7 +315,7 @@ export default function Work() {
 
       <p className="leading-relaxed text-muted">
         Read the architectural decisions and tradeoffs in my{' '}
-        <CrossSiteLink href="https://caskeycoding.com/case-studies" rel="noopener">
+        <CrossSiteLink href={caskeyCodingUrl('https://caskeycoding.com/case-studies')} rel="noopener">
           public case studies
         </CrossSiteLink>
         .
