@@ -67,6 +67,7 @@ jobs:
         with:
           name: static-export-${{ github.sha }}
           path: out/
+          include-hidden-files: true
           retention-days: 7
 
   deploy:

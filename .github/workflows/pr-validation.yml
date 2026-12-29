@@ -93,6 +93,7 @@ jobs:
         with:
           name: static-export-pr-${{ github.event.pull_request.number }}
           path: out/
+          include-hidden-files: true
           retention-days: 3
 
   e2e:

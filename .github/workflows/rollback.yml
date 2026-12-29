@@ -72,6 +72,7 @@ jobs:
         with:
           name: rollback-static-export-${{ github.run_id }}
           path: rollback-target/out/
+          include-hidden-files: true
           retention-days: 7
 
   deploy:

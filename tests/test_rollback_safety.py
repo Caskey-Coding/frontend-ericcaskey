@@ -336,6 +336,21 @@ class WorkflowControlPlaneTests(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls.source = WORKFLOW.read_text(encoding="utf-8")
 
+    def test_static_export_artifacts_include_hidden_files(self) -> None:
+        for workflow in (PRODUCTION_WORKFLOW, WORKFLOW, PR_WORKFLOW):
+            source = workflow.read_text(encoding="utf-8")
+            steps = re.findall(r"(?ms)^      - .*?(?=^      - |\Z)", source)
+            export_uploads = [
+                step
+                for step in steps
+                if "uses: actions/upload-artifact@" in step
+                and re.search(r"(?m)^\s+path: \S*out/\s*$", step)
+            ]
+            self.assertTrue(export_uploads, f"no static export upload found in {workflow}")
+            for step in export_uploads:
+                with self.subTest(workflow=workflow.name):
+                    self.assertIn("include-hidden-files: true", step)
+
     def test_build_uses_current_controls_and_configured_target(self) -> None:
         job = workflow_job(self.source, "build")
         control_index, control = workflow_step(job, "Checkout rollback controls")
