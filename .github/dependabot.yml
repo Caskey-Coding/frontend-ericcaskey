@@ -4,12 +4,21 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 10
+    open-pull-requests-limit: 3
     groups:
       next:
         patterns:
           - "next"
           - "eslint-config-next"
+      minor-and-patch:
+        patterns:
+          - "*"
+        exclude-patterns:
+          - "next"
+          - "eslint-config-next"
+        update-types:
+          - "minor"
+          - "patch"
     ignore:
       # TypeScript 7 dropped the JavaScript compiler API that `next build` uses
       # for type checking, so a TS 7 bump kills Deploy Production outright:
@@ -27,4 +36,8 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 2
+    groups:
+      actions:
+        patterns:
+          - "*"
