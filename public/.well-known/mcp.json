@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.caskeycoding/public-mcp",
   "title": "Caskey Coding Public MCP",
-  "description": "Eric Caskey's posts, case studies, math calculators, and contact tools on caskeycoding.com.",
-  "version": "1.4.1",
+  "description": "Eric Caskey's posts, public labs, art, math calculators, and contact tools on caskeycoding.com.",
+  "version": "1.5.0",
   "websiteUrl": "https://caskeycoding.com/mcp",
   "repository": {
     "url": "https://github.com/CaskeyCoding/caskeycoding-public-mcp",
@@ -23,7 +23,7 @@
     }
   ],
   "status": "ok",
-  "registry_hash": "fdd9733c88ee408b6826a4fb3151640f94a154597152714bc55c81c21f19d9c2",
+  "registry_hash": "5ec97e2b1ee53e3e735cc31b37e8f734d5eff9ed75eaf9087d62e514a836adf1",
   "capabilities": {
     "tools": true,
     "resources": true,
