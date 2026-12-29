@@ -18,8 +18,8 @@ test('MCP discovery cards are identical and advertise the live server contract',
   assert.equal(card.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
   assert.equal(card.name, 'com.caskeycoding/public-mcp');
   assert.equal(card.title, 'Caskey Coding Public MCP');
-  assert.equal(card.description, "Eric Caskey's posts, case studies, math calculators, and contact tools on caskeycoding.com.");
-  assert.equal(card.version, '1.4.1');
+  assert.equal(card.description, "Eric Caskey's posts, public labs, art, math calculators, and contact tools on caskeycoding.com.");
+  assert.equal(card.version, '1.5.0');
   assert.equal(card.websiteUrl, 'https://caskeycoding.com/mcp');
   assert.deepEqual(card.repository, {
     url: 'https://github.com/CaskeyCoding/caskeycoding-public-mcp',
