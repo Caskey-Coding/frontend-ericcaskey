@@ -6,8 +6,12 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const pages = {
   home: 'src/app/page.tsx',
   about: 'src/app/about/page.tsx',
-  work: 'src/app/work/page.tsx',
-  writing: 'src/app/writing/page.tsx',
+  work: ['src/app/work/page.tsx', 'src/app/lib/work.ts'],
+  writing: [
+    'src/app/writing/page.tsx',
+    'content/writing-shelf.yaml',
+    'src/data/writing-shelf.json',
+  ],
   contact: 'src/app/contact/page.tsx',
   privacy: 'src/app/privacy/page.tsx',
 };
@@ -17,7 +21,8 @@ try {
   const dates = {};
   for (const [key, page] of Object.entries(pages)) {
     try {
-      const date = execFileSync('git', ['log', '-1', '--format=%cs', '--', page], {
+      const sources = Array.isArray(page) ? page : [page];
+      const date = execFileSync('git', ['log', '-1', '--format=%cs', '--', ...sources], {
         cwd: root,
         encoding: 'utf8',
         stdio: ['ignore', 'pipe', 'pipe'],

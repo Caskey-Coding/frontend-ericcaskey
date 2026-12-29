@@ -11,12 +11,16 @@
 # build. Each `note` is a double-quoted string. Changing membership or a note
 # is an editorial decision (owner territory).
 essays:
+  - slug: layout-checks-without-a-vision-model
+    note: "Seven fixed rules for what a type check never sees: overlapping labels, small tap targets, weak contrast, and jumpy transitions, including two places my own checks let a failure through."
   - slug: serverless-mcp-aws-lambda-100-score
     note: "How I took a stateless, 14-tool Python 3.12 MCP server on AWS Lambda from 87/100 to 100/100 on a directory grader: a fast path for ping, and an Ed25519 key in a DNS TXT record to prove ownership."
   - slug: spec-driven-folder-structure-keeping-it-trustworthy
     note: "Five months after publishing my folder architecture, I audited what drifted in a 1,300-file spec repo and built the mechanical checks that keep it honest."
   - slug: orca-agent-workspace-review
     note: "Ten days running parallel AI coding agents across isolated git worktrees: what held up, what broke, and which human gates still matter."
+  - slug: what-survives-when-the-session-dies
+    note: "A forced restart stranded an agent between commit and push, and scheduled routines left fourteen unread pull requests. The recovery protocol now starts at the push and ends with independent review."
   - slug: the-rules-my-coding-agents-work-under
     note: "The standing rules, verification gates, and escalation boundaries every coding agent in my fleet has to follow before touching code."
   - slug: the-marathon-i-wanted-my-kids-to-see
@@ -31,5 +35,3 @@ essays:
     note: "An honest account of what worked, what did not, and why the hard part is rarely the AI."
   - slug: designing-safety-guardrails-for-distributed-workflow-orchestration
     note: "What I've learned building validation engines for infrastructure where an incorrect “yes” is a production incident."
-  - slug: spec-driven-development-and-the-folder-architecture-that-makes-it-work
-    note: "How I structure projects so AI agents and humans can both find their way around. This is the methodology behind everything else."

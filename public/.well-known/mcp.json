@@ -1,0 +1,32 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.caskeycoding/public-mcp",
+  "title": "Caskey Coding Public MCP",
+  "description": "Eric Caskey's posts, case studies, math calculators, and contact tools on caskeycoding.com.",
+  "version": "1.4.1",
+  "websiteUrl": "https://caskeycoding.com/mcp",
+  "repository": {
+    "url": "https://github.com/CaskeyCoding/caskeycoding-public-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://caskeycoding.com/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": ["180x180"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.caskeycoding.com/mcp"
+    }
+  ],
+  "status": "ok",
+  "registry_hash": "fdd9733c88ee408b6826a4fb3151640f94a154597152714bc55c81c21f19d9c2",
+  "capabilities": {
+    "tools": true,
+    "resources": true,
+    "prompts": true
+  }
+}

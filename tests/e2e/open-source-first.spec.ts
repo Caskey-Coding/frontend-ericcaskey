@@ -55,6 +55,7 @@ const NEW_EXTERNAL_LINKS = [
   'https://caskeycoding.com/guides/ballast',
   'https://caskeycoding.com/guides/loop-harness',
   'https://caskeycoding.com/mcp',
+  'https://caskeycoding.com/art',
   'https://specself.ai/start/',
   'https://caskeycoding.com/case-studies/ballast',
   'https://github.com/CaskeyCoding/ballast',
@@ -65,10 +66,12 @@ const NEW_EXTERNAL_LINKS = [
 ];
 
 // CrossSiteLink rewrites the href after hydration (adds ?theme=, and URL
-// serialization adds a root slash); compare normalized URLs without the theme.
-function withoutTheme(href: string | null) {
+// serialization adds a root slash); compare normalized URLs without tracking.
+function withoutTracking(href: string | null) {
   const url = new URL(href ?? '');
-  url.searchParams.delete('theme');
+  for (const key of ['theme', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content']) {
+    url.searchParams.delete(key);
+  }
   return url.toString();
 }
 
@@ -118,7 +121,7 @@ for (const viewport of [
         for (const [linkIndex, [label, href]] of links.entries()) {
           await expect(anchors.nth(linkIndex)).toHaveAccessibleName(label);
           await expect(anchors.nth(linkIndex)).toBeVisible();
-          expect(withoutTheme(await anchors.nth(linkIndex).getAttribute('href'))).toBe(withoutTheme(href));
+          expect(withoutTracking(await anchors.nth(linkIndex).getAttribute('href'))).toBe(withoutTracking(href));
         }
       }
       await expect(page.locator('main').getByRole('link', { name: 'Browse selected writing', exact: true })).toHaveAttribute('href', '/writing');
@@ -142,7 +145,7 @@ for (const viewport of [
         await expect(anchors).toHaveCount(links.length);
         for (const [index, [label, href]] of links.entries()) {
           await expect(anchors.nth(index)).toHaveAccessibleName(label);
-          expect(withoutTheme(await anchors.nth(index).getAttribute('href'))).toBe(withoutTheme(href));
+          expect(withoutTracking(await anchors.nth(index).getAttribute('href'))).toBe(withoutTracking(href));
         }
       }
       const mcpStatus = section.locator('.sr-tile[data-project="Caskey Coding Public MCP"] span.project-status');

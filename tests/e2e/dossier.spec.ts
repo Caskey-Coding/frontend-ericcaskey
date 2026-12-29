@@ -18,7 +18,7 @@ test('Home introduces the person and separates career from personal projects', a
 for (const width of [320, 390, 1440]) {
 test(`Work local navigation supports pointer, keyboard and direct deep links at ${width}`, async ({ page }) => {
   await page.setViewportSize({ width, height: 844 });
-  for (const [label, id] of [['Experience', 'experience'], ['Selected builds', 'projects']]) {
+  for (const [label, id] of [['Experience', 'experience'], ['Selected builds', 'projects'], ['Interactive proofs', 'interactive-proofs']]) {
     await page.goto('/work');
     const link = page.getByRole('navigation', { name: 'On this page' }).getByRole('link', { name: label });
     await expect(link).toHaveAttribute('href', `#${id}`);
