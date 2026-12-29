@@ -69,6 +69,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <meta id="meta-theme-color" name="theme-color" content={THEME_COLORS.light} media="(prefers-color-scheme: light)" />
         <meta id="meta-theme-color-dark" name="theme-color" content={THEME_COLORS.dark} media="(prefers-color-scheme: dark)" />
+        {/* A literal link: a page's own metadata.alternates would replace a layout-level one. */}
+        <link rel="alternate" type="application/rss+xml" title="Eric Caskey: Selected writing" href="https://ericcaskey.com/feed.xml" />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <PersonJsonLd />
         {gaId ? (
