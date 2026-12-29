@@ -222,7 +222,7 @@ export default function About() {
         </p>
         <p className="leading-relaxed text-pretty">
           I write up what I build at{' '}
-          <CrossSiteLink href="https://caskeycoding.com">caskeycoding.com</CrossSiteLink>
+          <CrossSiteLink href="https://caskeycoding.com" rel="noopener">caskeycoding.com</CrossSiteLink>
           : case studies with the design decisions and the limits, a lesson
           series on running an engineering team of one, and a lab of working
           experiments.

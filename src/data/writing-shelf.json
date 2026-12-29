@@ -1,6 +1,12 @@
 {
   "essays": [
     {
+      "title": "Layout Checks Without a Vision Model",
+      "url": "https://caskeycoding.com/blog/layout-checks-without-a-vision-model",
+      "publishedDate": "December 28, 2026",
+      "editorNote": "Seven fixed rules for what a type check never sees: overlapping labels, small tap targets, weak contrast, and jumpy transitions, including two places my own checks let a failure through."
+    },
+    {
       "title": "Building a 100/100 Serverless MCP Server on AWS Lambda",
       "url": "https://caskeycoding.com/blog/serverless-mcp-aws-lambda-100-score",
       "publishedDate": "December 23, 2026",
@@ -17,6 +23,12 @@
       "url": "https://caskeycoding.com/blog/orca-agent-workspace-review",
       "publishedDate": "November 27, 2026",
       "editorNote": "Ten days running parallel AI coding agents across isolated git worktrees: what held up, what broke, and which human gates still matter."
+    },
+    {
+      "title": "What survives when the session dies",
+      "url": "https://caskeycoding.com/blog/what-survives-when-the-session-dies",
+      "publishedDate": "November 12, 2026",
+      "editorNote": "A forced restart stranded an agent between commit and push, and scheduled routines left fourteen unread pull requests. The recovery protocol now starts at the push and ends with independent review."
     },
     {
       "title": "Coding agent rules that hold, and the guard that did not",
@@ -59,12 +71,6 @@
       "url": "https://caskeycoding.com/blog/designing-safety-guardrails-for-distributed-workflow-orchestration",
       "publishedDate": "April 10, 2026",
       "editorNote": "What I've learned building validation engines for infrastructure where an incorrect “yes” is a production incident."
-    },
-    {
-      "title": "Spec-Driven Development and the Folder Architecture That Makes It Work",
-      "url": "https://caskeycoding.com/blog/spec-driven-development-and-the-folder-architecture-that-makes-it-work",
-      "publishedDate": "April 9, 2026",
-      "editorNote": "How I structure projects so AI agents and humans can both find their way around. This is the methodology behind everything else."
     }
   ]
 }

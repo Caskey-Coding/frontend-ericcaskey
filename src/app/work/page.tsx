@@ -82,6 +82,13 @@ const tools: Build[] = [
     url: 'https://caskeycoding.com/blog/pricing-215-million-options-a-second',
   },
   {
+    kind: 'Gallery',
+    name: 'First Impressions',
+    tagline:
+      'Multi-model interactive and still works, organized into collections with per-work provenance.',
+    url: 'https://caskeycoding.com/art',
+  },
+  {
     kind: 'Playground',
     name: 'Market visualizations',
     tagline:
@@ -94,6 +101,66 @@ const tools: Build[] = [
     tagline:
       'The decision engine, backtester, and methodology behind the Reviewer, documented in the open.',
     url: 'https://caskeycoding.com/finance/methodology',
+  },
+];
+
+type Proof = {
+  name: string;
+  description: string;
+  url: string;
+};
+
+const proofGroups: { label: string; proofs: Proof[] }[] = [
+  {
+    label: 'Interface & contracts',
+    proofs: [
+      {
+        name: 'Visual Axioms',
+        description:
+          'Run perceptual checks for overlap, clipping, contrast, motion, dead tokens, and touch targets.',
+        url: 'https://caskeycoding.com/lab/visual-axioms',
+      },
+      {
+        name: 'Hyperproperties',
+        description:
+          'Sweep monotonicity, subset dominance, and permutation symmetry, then audit planted mutants.',
+        url: 'https://caskeycoding.com/lab/hyperproperties',
+      },
+    ],
+  },
+  {
+    label: 'Diagnosis & delivery',
+    proofs: [
+      {
+        name: 'Causal Bisect',
+        description:
+          'Bisect failing execution graphs with counterfactual probes and exact Shapley blame attribution.',
+        url: 'https://caskeycoding.com/lab/causal-bisect',
+      },
+      {
+        name: 'CI Slice',
+        description:
+          'Compare changed-file heuristics, impact-cone slicing, and brute-force suites on a dependency graph.',
+        url: 'https://caskeycoding.com/lab/ci-slice',
+      },
+      {
+        name: 'Six Rounds',
+        description:
+          'Follow one change through six release rounds and five fault cases, with a receipt for what stays unproven.',
+        url: 'https://caskeycoding.com/lab/six-rounds',
+      },
+    ],
+  },
+  {
+    label: 'Public data',
+    proofs: [
+      {
+        name: 'Signal Atlas',
+        description:
+          'Compare public fuel, weather, storm, and Wikipedia series across their shared weeks.',
+        url: 'https://caskeycoding.com/lab/signal-atlas',
+      },
+    ],
   },
 ];
 
@@ -139,6 +206,7 @@ export default function Work() {
         <nav aria-label="On this page" className="work-jumps">
           <a href="#experience">Experience <span aria-hidden="true">↓</span></a>
           <a href="#projects">Selected builds <span aria-hidden="true">↓</span></a>
+          <a href="#interactive-proofs">Interactive proofs <span aria-hidden="true">↓</span></a>
         </nav>
       </header>
 
@@ -202,6 +270,36 @@ export default function Work() {
               <span className="t">{t.name} →</span>
               <span className="d">{t.tagline}</span>
             </CrossSiteLink>
+          ))}
+        </div>
+      </section>
+
+      <section id="interactive-proofs" className="flex flex-col gap-5" aria-labelledby="interactive-proofs-heading">
+        <div className="flex flex-col gap-1">
+          <p className="eyebrow">Run the checks</p>
+          <h2 id="interactive-proofs-heading" className="text-xl font-semibold [letter-spacing:var(--ls-tight)]">Interactive proofs</h2>
+        </div>
+        <p className="leading-relaxed">
+          Runnable workbenches for exercising checks, guards, and review gates
+          in the browser, with live inputs and explicit limits instead of
+          static screenshots.
+        </p>
+        <div className="flex flex-col gap-5">
+          {proofGroups.map((group) => (
+            <section key={group.label} aria-label={group.label}>
+              <h3 className="text-sm font-semibold text-muted">{group.label}</h3>
+              <ul className="proof-list">
+                {group.proofs.map((proof) => (
+                  <li key={proof.url}>
+                    <CrossSiteLink href={proof.url} rel="noopener" className="proof-row link-plain">
+                      <span className="proof-name">{proof.name}</span>
+                      <span className="proof-description">{proof.description}</span>
+                      <span aria-hidden="true" className="proof-arrow">→</span>
+                    </CrossSiteLink>
+                  </li>
+                ))}
+              </ul>
+            </section>
           ))}
         </div>
       </section>

@@ -30,11 +30,12 @@ Independent builds include a [spec-driven engineering platform](https://caskeyco
 
 - [Home](https://ericcaskey.com): Overview, career context, and selected projects
 - [About](https://ericcaskey.com/about): Career narrative, values, and background
-- [Work](https://ericcaskey.com/work): Experience timeline and selected builds
+- [Work](https://ericcaskey.com/work): Experience timeline, selected builds, and interactive proofs
 - [Writing](https://ericcaskey.com/writing): Selected essays on software engineering, running, and family
 - [Contact](https://ericcaskey.com/contact): Contact form (replies within a week)
 - [Privacy](https://ericcaskey.com/privacy): Analytics, contact form handling, and theme preferences
 - [Full text](https://ericcaskey.com/llms-full.txt): Complete site copy in a single Markdown document
+- [Full Caskey Coding corpus guide](https://caskeycoding.com/llms.txt): The complete engineering archive and its machine-readable index
 
 ## Independent Builds & Profiles
 
@@ -45,7 +46,19 @@ Independent builds include a [spec-driven engineering platform](https://caskeyco
 - [SpecSelf](https://specself.ai): Spec-driven personal operating system
 - [Finance Reviewer](https://caskeycoding.com/lab/investment-committee): Deterministic factor scores narrated through six investor perspectives
 - [Marathon Coach](https://caskeycoding.com/lab/marathon-coach): Grounded AI marathon training plans with Garmin integration
+- [Art gallery](https://caskeycoding.com/art): Multi-model interactive and still works, organized into collections with per-work provenance
 - [Claude](https://claude.ai/u/ericcaskey): Public Claude profile
+
+## Interactive Proofs
+
+Browse the curated section on this site at [Work: Interactive proofs](https://ericcaskey.com/work#interactive-proofs). These runnable workbenches exercise checks, guards, and review gates in the browser with live inputs and explicit limits.
+
+- [Visual Axioms](https://caskeycoding.com/lab/visual-axioms): Perceptual checks for overlap, clipping, contrast, motion, dead tokens, and touch targets
+- [Hyperproperties](https://caskeycoding.com/lab/hyperproperties): Monotonicity, subset-dominance, and permutation-symmetry sweeps with planted-mutant audits
+- [Causal Bisect](https://caskeycoding.com/lab/causal-bisect): Counterfactual bisection of failing execution graphs and exact Shapley blame attribution
+- [CI Slice](https://caskeycoding.com/lab/ci-slice): Changed-file heuristics, impact-cone slicing, and brute-force suites compared on a dependency graph
+- [Six Rounds](https://caskeycoding.com/lab/six-rounds): A six-round spec-to-release run with five fault cases and a receipt naming what stays unproven
+- [Signal Atlas](https://caskeycoding.com/lab/signal-atlas): Public fuel, weather, storm, and Wikipedia series compared across shared weeks
 
 ## Reference Guides
 
@@ -54,8 +67,28 @@ Independent builds include a [spec-driven engineering platform](https://caskeyco
 - [Coding Agent Loop Harness Guide](https://caskeycoding.com/guides/loop-harness): Turn a repository into dependency-ordered agent work with a versioned backlog schema
 - [Building a 100/100 Serverless MCP Server on AWS Lambda](https://caskeycoding.com/blog/serverless-mcp-aws-lambda-100-score): Essay on taking the stateless Python 3.12 server on AWS Lambda from 87/100 to 100/100 on a directory grader
 
+## Selected Writing
+
+The curated shelf at [ericcaskey.com/writing](https://ericcaskey.com/writing) currently selects these essays. The [full Caskey Coding archive](https://caskeycoding.com/blog) carries the complete collection.
+
+- [Layout Checks Without a Vision Model](https://caskeycoding.com/blog/layout-checks-without-a-vision-model)
+- [Building a 100/100 Serverless MCP Server on AWS Lambda](https://caskeycoding.com/blog/serverless-mcp-aws-lambda-100-score)
+- [Spec-Driven Folder Structure: Keeping It Trustworthy](https://caskeycoding.com/blog/spec-driven-folder-structure-keeping-it-trustworthy)
+- [One app instead of three: ten days with Orca, the open-source agent workspace](https://caskeycoding.com/blog/orca-agent-workspace-review)
+- [What survives when the session dies](https://caskeycoding.com/blog/what-survives-when-the-session-dies)
+- [Coding agent rules that hold, and the guard that did not](https://caskeycoding.com/blog/the-rules-my-coding-agents-work-under)
+- [The Marathon I Wanted My Kids to See](https://caskeycoding.com/blog/the-marathon-i-wanted-my-kids-to-see)
+- [Spec-Driven Development Folder Structure: Template and Example](https://caskeycoding.com/blog/lesson-1-the-spec-directory)
+- [Pricing 215 million options a second with SIMD C++](https://caskeycoding.com/blog/pricing-215-million-options-a-second)
+- [Ballast: An LLM App Whose Best Feature Is Saying 'I Don't Know'](https://caskeycoding.com/blog/ballast-an-llm-that-says-i-dont-know)
+- [Building a Personal Finance Reviewer: What Survived the Rewrite](https://caskeycoding.com/blog/building-an-ai-finance-app)
+- [Designing Safety Guardrails for Distributed Workflow Orchestration](https://caskeycoding.com/blog/designing-safety-guardrails-for-distributed-workflow-orchestration)
+
 ## Public MCP
 
-- [Public MCP Endpoint](https://mcp.caskeycoding.com/mcp): Streamable HTTP, JSON-RPC 2.0, no account or API key required
-- [Public MCP Documentation](https://caskeycoding.com/mcp): Guide, current version and tool reference
+- [Public MCP Endpoint](https://mcp.caskeycoding.com/mcp): Streamable HTTP MCP, JSON-RPC 2.0, no account or API key required
+- [OpenAPI 3.1 REST bridge](https://mcp.caskeycoding.com/openapi.json): Read-only HTTP access for non-MCP OpenAPI agents, currently exposing 13 `/tools/<name>` endpoints
+- [Public MCP Documentation](https://caskeycoding.com/mcp): Human setup guide, current version, and tool reference
+- [Canonical server card](https://mcp.caskeycoding.com/server.json) and [canonical well-known card](https://mcp.caskeycoding.com/.well-known/mcp.json): Server metadata, repository, icon, Streamable HTTP remote, and capabilities for tools, resources, and prompts
+- [MCP discovery on this site](https://ericcaskey.com/.well-known/mcp.json) and [server card on this site](https://ericcaskey.com/.well-known/mcp/server-card.json): Identical static copies of the canonical card
 - Capabilities: read-only tools for searching and retrieving Eric Caskey's published writing and case studies on caskeycoding.com, deterministic textbook math tools, and contact tools. One write tool, send_contact_message, forwards a message to Eric; its description asks the calling agent to confirm the details with the user before calling it.
