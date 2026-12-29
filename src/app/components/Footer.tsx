@@ -38,7 +38,7 @@ export function Footer() {
               </span>
             </CrossSiteLink>
           </p>
-          <ul className="flex items-center gap-6">
+          <ul className="flex flex-wrap items-center gap-x-6">
             <li>
               <a
                 href="https://www.linkedin.com/in/ericrcaskey"
@@ -63,6 +63,11 @@ export function Footer() {
               <Link href="/privacy" className="inline-flex items-center min-h-11">
                 Privacy
               </Link>
+            </li>
+            <li>
+              <a href="/feed.xml" className="inline-flex items-center min-h-11 min-w-11 md:min-w-0">
+                RSS
+              </a>
             </li>
           </ul>
         </div>
