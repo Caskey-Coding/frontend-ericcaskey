@@ -10,6 +10,7 @@ import { assertIdentityContent, assertRouteHeading } from './identity-html.mjs';
 const SITE = 'https://ericcaskey.com';
 const BUCKET = 's3://ericcaskey.com';
 const ROUTES = [['/', 'Eric Caskey'], ['/about', 'About'], ['/work', 'Work'], ['/writing', 'Writing'], ['/contact', 'Contact']];
+const DISCOVERY_CARDS = ['/.well-known/mcp.json', '/.well-known/mcp/server-card.json'];
 
 function files(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
@@ -62,6 +63,7 @@ export function validateExport({ outDir, contactApi, legacyContent = false }) {
     if (route === '/' && !legacyContent) assertIdentityContent(html);
     if (!assetUrls(html, `${SITE}${route}`).some(asset => asset.script)) throw Error(`deploy: route has no scripts: ${route}`);
   }
+  for (const path of DISCOVERY_CARDS) nonempty(join(root, path.slice(1)));
   const scripts = exported.filter(p => /[\\/]_next[\\/]static[\\/].*\.js$/.test(p));
   if (!scripts.length) throw Error('deploy: no exported Next.js scripts');
   for (const script of scripts) nonempty(script);
@@ -103,6 +105,21 @@ function runAws(args) {
   return execFileSync(launch.file, launch.args, { shell: launch.shell, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'], env: { ...process.env, AWS_PAGER: '' } });
 }
 
+async function verifyDiscoveryCards(fetcher) {
+  for (const path of DISCOVERY_CARDS) {
+    const response = await fetcher(`${SITE}${path}`, { signal: AbortSignal.timeout(15000), redirect: 'error' });
+    const contentType = response.headers.get('content-type') ?? '';
+    if (response.status !== 200 || !/^application\/(?:[\w.-]+\+)?json(?:\s*;|$)/i.test(contentType)) {
+      throw Error(`deploy: live discovery card failed: ${path}`);
+    }
+    let card;
+    try { card = JSON.parse(await response.text()); } catch { throw Error(`deploy: live discovery card is not JSON: ${path}`); }
+    if (card?.name !== 'com.caskeycoding/public-mcp' || card?.capabilities?.tools !== true || card?.capabilities?.resources !== true || card?.capabilities?.prompts !== true) {
+      throw Error(`deploy: live discovery card has invalid identity or capabilities: ${path}`);
+    }
+  }
+}
+
 export async function verifyLive(contactApi, fetcher = fetch, { legacyContent = false } = {}) {
   const checked = new Map();
   let contactFound = false;
@@ -128,6 +145,7 @@ export async function verifyLive(contactApi, fetcher = fetch, { legacyContent = 
     }
   }
   if (!contactFound) throw Error('deploy: live JavaScript lacks configured contact API');
+  await verifyDiscoveryCards(fetcher);
 }
 
 export async function deploy(config, { run = runAws, fetcher = fetch } = {}) {

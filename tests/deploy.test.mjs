@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { deploy, validateExport, verifyLive, resolveAwsLaunch } from '../scripts/deploy.mjs';
 import { assertIdentityContent, assertRouteHeading, stripCommentsAndRawElements } from '../scripts/identity-html.mjs';
 
@@ -18,12 +18,17 @@ const person = `<script type="application/ld+json">${JSON.stringify({ '@type': '
 const home = `${identity}${projects}${writing}${contact}${person}`;
 const assets = '<script src="/_next/static/app.js"></script><link rel="stylesheet" href="/_next/static/app.css">';
 const document = body => `<html><body>${body}${assets}</body></html>`;
+const discoveryCardPaths = ['/.well-known/mcp.json', '/.well-known/mcp/server-card.json'];
+const discoveryCard = readFileSync(new URL('../public/.well-known/mcp.json', import.meta.url), 'utf8');
 
 function liveFixture(config) {
   return async url => {
     if (url.endsWith('.js')) return new Response(readFileSync(join(config.outDir, '_next/static/app.js')), { headers: { 'content-type': 'text/javascript' } });
     if (url.endsWith('.css')) return new Response('body{}', { headers: { 'content-type': 'text/css' } });
     const path = new URL(url).pathname;
+    if (discoveryCardPaths.includes(path)) {
+      return new Response(readFileSync(join(config.outDir, path.slice(1))), { headers: { 'content-type': 'application/json' } });
+    }
     return new Response(readFileSync(join(config.outDir, path === '/' ? 'index.html' : `${path.slice(1)}.html`)), { headers: { 'content-type': 'text/html' } });
   };
 }
@@ -33,6 +38,10 @@ function fixture(t) {
   mkdirSync(join(outDir, '_next/static'), { recursive: true });
   writeFileSync(join(outDir, '_next/static/app.js'), `const api = '${contactApi}';`);
   writeFileSync(join(outDir, '_next/static/app.css'), 'body {color:black}');
+  for (const path of discoveryCardPaths) {
+    mkdirSync(dirname(join(outDir, path.slice(1))), { recursive: true });
+    writeFileSync(join(outDir, path.slice(1)), discoveryCard);
+  }
   for (const [file, title] of [['index', 'Eric Caskey'], ['about', 'About'], ['work', 'Work'], ['writing', 'Selected writing'], ['contact', 'Contact']]) {
     writeFileSync(join(outDir, `${file}.html`), document(file === 'index' ? home : `<h1>${title}</h1>`));
   }
@@ -57,6 +66,40 @@ test('preflight refuses missing route, chunk or configuration before AWS', async
   }
 });
 
+for (const path of discoveryCardPaths) {
+  test(`preflight refuses missing ${path} before AWS`, async t => {
+    const config = fixture(t);
+    rmSync(join(config.outDir, path.slice(1)));
+    let calls = 0;
+    await assert.rejects(deploy(config, { run: () => { calls++; } }), /missing or empty export file/);
+    assert.equal(calls, 0);
+  });
+}
+
+for (const fault of ['status', 'html', 'invalid-json', 'tools', 'resources', 'prompts', 'name']) {
+  test(`live MCP discovery cards reject ${fault}`, async t => {
+    const config = fixture(t);
+    const card = JSON.parse(discoveryCard);
+    let body = discoveryCard;
+    let status = 200;
+    let contentType = 'application/json';
+    if (fault === 'status') status = 404;
+    if (fault === 'html') contentType = 'text/html';
+    if (fault === 'invalid-json') body = '<html>404</html>';
+    if (['tools', 'resources', 'prompts'].includes(fault)) delete card.capabilities[fault];
+    if (fault === 'name') card.name = 'com.example/wrong';
+    if (['tools', 'resources', 'prompts', 'name'].includes(fault)) body = JSON.stringify(card);
+    const baseFetcher = liveFixture(config);
+    const fetcher = async url => {
+      if (discoveryCardPaths.includes(new URL(url).pathname)) {
+        return new Response(body, { status, headers: { 'content-type': contentType } });
+      }
+      return baseFetcher(url);
+    };
+    await assert.rejects(verifyLive(contactApi, fetcher), /discovery card/);
+  });
+}
+
 test('uploads immutable assets first, retains old files, waits then verifies live references', async t => {
   const config = fixture(t);
   const calls = [];
@@ -67,6 +110,7 @@ test('uploads immutable assets first, retains old files, waits then verifies liv
     if (url.endsWith('.js')) return new Response(`const api = '${contactApi}'`, { headers: { 'content-type': 'text/javascript' } });
     if (url.endsWith('.css')) return new Response('body{}', { headers: { 'content-type': 'text/css' } });
     const path = new URL(url).pathname;
+    if (discoveryCardPaths.includes(path)) return new Response(discoveryCard, { headers: { 'content-type': 'application/json' } });
     const title = path === '/' ? 'Eric Caskey' : path.slice(1);
     return new Response(document(path === '/' ? home : `<h1>${title}</h1>`), { headers: { 'content-type': 'text/html' } });
   };
