@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "script_sha256": "b75a568fe4bd0d943958a598a6fd15e7a78c7b86edab8be095a0edd9f4d240d4",
+  "metrics": [
+    {
+      "id": "workflow-safety-checks-cumulative",
+      "label": "Cumulative safety checks on workflow executions",
+      "counts": "Safety checks run by the guardrails of the Amazon workflow orchestration platform",
+      "scope": "cumulative",
+      "usage": "Cumulative total, never a per-day or per-year rate and never a fleet-wide claim",
+      "match": {
+        "noun": "(?:safety )?checks",
+        "min": 1000,
+        "max_gap": 6
+      },
+      "entries": [
+        {
+          "id": "workflow-safety-checks-cumulative-2026-12",
+          "status": "current",
+          "public": true,
+          "value": 1500000,
+          "display": [
+            "1,500,000",
+            "1.5 million"
+          ],
+          "wording": "1,500,000 cumulative safety checks on workflow executions",
+          "as_of": "2026-12",
+          "as_of_label": "December 2026"
+        },
+        {
+          "id": "workflow-safety-checks-cumulative-2026-04",
+          "status": "historical",
+          "public": true,
+          "value": 500000,
+          "display": [
+            "500,000",
+            "500k"
+          ],
+          "wording": "500,000 cumulative safety checks",
+          "as_of": "2026-04",
+          "as_of_label": "April 2026",
+          "superseded_on": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "workflows-executed-2026",
+      "label": "Workflows executed, year to date",
+      "counts": "Workflows executed on the Amazon workflow orchestration platform",
+      "scope": "2026 year to date",
+      "usage": "Always approximate (\"about\"); never \"millions\"",
+      "match": {
+        "noun": "workflows|workflow executions",
+        "min": 1000,
+        "max_gap": 1
+      },
+      "entries": [
+        {
+          "id": "workflows-executed-2026-04",
+          "status": "current",
+          "public": true,
+          "value": 30000,
+          "display": [
+            "30k",
+            "30,000"
+          ],
+          "wording": "about 30k workflows executed in 2026",
+          "as_of": "2026-04",
+          "as_of_label": "April 2026"
+        }
+      ]
+    },
+    {
+      "id": "concurrent-safety-checks",
+      "label": "Concurrent safety checks",
+      "counts": "Checks run together before each automated operation on the Amazon workflow orchestration platform",
+      "scope": "per operation",
+      "usage": "Pre-execution guardrail validation engine",
+      "match": {
+        "noun": "concurrent (?:pre-execution )?(?:safety )?checks",
+        "min": 2,
+        "max_gap": 0
+      },
+      "entries": [
+        {
+          "id": "concurrent-safety-checks-1",
+          "status": "current",
+          "public": true,
+          "value": 11,
+          "display": [
+            "11+"
+          ],
+          "wording": "11+ concurrent safety checks",
+          "as_of": null,
+          "as_of_label": null
+        }
+      ]
+    },
+    {
+      "id": "monitors-standardized",
+      "label": "Monitors under standardized management",
+      "counts": "Monitors managed by the Amazon monitoring lifecycle platform",
+      "scope": "cumulative",
+      "usage": "Belongs to the monitoring platform, never to orchestration",
+      "match": {
+        "noun": "monitors",
+        "min": 1000,
+        "max_gap": 2
+      },
+      "entries": [
+        {
+          "id": "monitors-standardized-1",
+          "status": "current",
+          "public": true,
+          "value": 3000000,
+          "display": [
+            "3 million",
+            "3,000,000"
+          ],
+          "wording": "3 million monitors under standardized management",
+          "as_of": null,
+          "as_of_label": null
+        }
+      ]
+    },
+    {
+      "id": "application-stages-onboarded",
+      "label": "Application stages onboarded",
+      "counts": "Application stages onboarded to the Amazon monitoring lifecycle platform",
+      "scope": "cumulative",
+      "usage": "Same monitoring lifecycle platform; same ruling",
+      "match": {
+        "noun": "application stages",
+        "min": 100,
+        "max_gap": 1
+      },
+      "entries": [
+        {
+          "id": "application-stages-onboarded-1",
+          "status": "current",
+          "public": true,
+          "value": 2750,
+          "display": [
+            "2,750+"
+          ],
+          "wording": "2,750+ application stages",
+          "as_of": null,
+          "as_of_label": null
+        }
+      ]
+    },
+    {
+      "id": "prudential-activation-codes",
+      "label": "MFA activation codes generated",
+      "counts": "Activation codes generated through the Prudential QR enrollment portal",
+      "scope": "eight years",
+      "usage": "Prudential only",
+      "match": {
+        "noun": "activation codes",
+        "min": 1000,
+        "max_gap": 1
+      },
+      "entries": [
+        {
+          "id": "prudential-activation-codes-1",
+          "status": "current",
+          "public": true,
+          "value": 300000,
+          "display": [
+            "300,000"
+          ],
+          "wording": "over 300,000 activation codes in eight years",
+          "as_of": null,
+          "as_of_label": null
+        }
+      ]
+    },
+    {
+      "id": "prudential-portal-uses",
+      "label": "MFA self-service portal uses",
+      "counts": "Uses of the Prudential MFA self-service portal, in six languages",
+      "scope": "COVID-19 transition",
+      "usage": "Prudential only",
+      "match": {
+        "noun": "uses|times in six languages",
+        "min": 1000,
+        "max_gap": 1
+      },
+      "entries": [
+        {
+          "id": "prudential-portal-uses-1",
+          "status": "current",
+          "public": true,
+          "value": 18000,
+          "display": [
+            "18,000"
+          ],
+          "wording": "more than 18,000 times in six languages",
+          "as_of": null,
+          "as_of_label": null
+        }
+      ]
+    },
+    {
+      "id": "prudential-administrative-actions",
+      "label": "Administrative actions automated",
+      "counts": "Administrative actions automated at Prudential",
+      "scope": "cumulative",
+      "usage": "Prudential only, never Amazon monitors",
+      "match": {
+        "noun": "administrative actions",
+        "min": 1000,
+        "max_gap": 1
+      },
+      "entries": [
+        {
+          "id": "prudential-administrative-actions-1",
+          "status": "current",
+          "public": true,
+          "value": 200000,
+          "display": [
+            "200,000+"
+          ],
+          "wording": "200,000+ administrative actions",
+          "as_of": null,
+          "as_of_label": null
+        }
+      ]
+    },
+    {
+      "id": "prudential-vpn-users",
+      "label": "Corporate VPN users served",
+      "counts": "Corporate users served by the Prudential VPN",
+      "scope": "point in time",
+      "usage": "Prudential only",
+      "match": {
+        "noun": "corporate users",
+        "min": 1000,
+        "max_gap": 1
+      },
+      "entries": [
+        {
+          "id": "prudential-vpn-users-1",
+          "status": "current",
+          "public": true,
+          "value": 60000,
+          "display": [
+            "60,000"
+          ],
+          "wording": "60,000 corporate users",
+          "as_of": null,
+          "as_of_label": null
+        }
+      ]
+    }
+  ],
+  "content_sha256": "19210d1ac59de4cdbb3c91c30c660d55b3f4e84ae08b78f36b0f36ace7cdb438"
+}
